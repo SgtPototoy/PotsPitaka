@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="forest-clay" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pitaka — Personal Finance &amp; Budget</title>
+  <meta name="description" content="Private, offline-first personal finance, calendar, wallet, and budget tracker." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pitaka" />
+  <meta name="theme-color" content="#0d1914" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230d1914'/%3E%3Crect x='11' y='18' width='42' height='29' rx='8' fill='%231c352a' stroke='%23d9b46c' stroke-width='2.5'/%3E%3Cpath d='M16 18l18-6c2.5-.8 5 .6 5.6 3l.9 3' fill='%23234234' stroke='%23d9b46c' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='39' cy='32.5' r='5.5' fill='%23d9b46c'/%3E%3Ccircle cx='39' cy='32.5' r='2.5' fill='%230d1914'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230d1914'/%3E%3Crect x='11' y='18' width='42' height='29' rx='8' fill='%231c352a' stroke='%23d9b46c' stroke-width='2.5'/%3E%3Cpath d='M16 18l18-6c2.5-.8 5 .6 5.6 3l.9 3' fill='%23234234' stroke='%23d9b46c' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='39' cy='32.5' r='5.5' fill='%23d9b46c'/%3E%3Ccircle cx='39' cy='32.5' r='2.5' fill='%230d1914'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0d1914;
+      --surface: #162a21;
+      --surface-alt: #1c352a;
+      --text: #f2ede1;
+      --muted: #9eb3a7;
+      --primary: #d9b46c;
+      --primary-ink: #12211a;
+      --sage: #7da68d;
+      --income: #6ec49c;
+      --expense: #d97b66;
+      --transfer: #7aa7c7;
+      --warn: #e0b354;
+      --border: rgba(242, 237, 225, 0.11);
+      --clay-shadow: 10px 14px 28px rgba(0, 0, 0, 0.45), -4px -4px 14px rgba(125, 166, 141, 0.08), inset 1px 1px 0 rgba(255, 255, 255, 0.09);
+      --clay-shadow-sm: 5px 7px 14px rgba(0, 0, 0, 0.35), inset 1px 1px 0 rgba(255, 255, 255, 0.08);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* 1. Dark Green Clay (Default) */
+    [data-theme="forest-clay"][data-mode="light"] {
+      --bg: #eef2ee;
+      --surface: #f7f9f7;
+      --surface-alt: #e3ebe5;
+      --text: #15241c;
+      --muted: #4d6357;
+      --primary: #9e7528;
+      --primary-ink: #ffffff;
+      --border: rgba(21, 36, 28, 0.12);
+      --clay-shadow: 8px 12px 24px rgba(21, 36, 28, 0.10), -4px -4px 12px rgba(255, 255, 255, 0.85), inset 1px 1px 0 rgba(255, 255, 255, 0.9);
+      --clay-shadow-sm: 4px 6px 12px rgba(21, 36, 28, 0.08), inset 1px 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* 2. Maroon & Cream */
+    [data-theme="maroon-cream"][data-mode="dark"] {
+      --bg: #1e0e12;
+      --surface: #2d161c;
+      --surface-alt: #3a1d24;
+      --text: #f7efe6;
+      --muted: #c7aeb3;
+      --primary: #e0b878;
+      --primary-ink: #1e0e12;
+    }
+    [data-theme="maroon-cream"][data-mode="light"] {
+      --bg: #f6efe8;
+      --surface: #fffaf5;
+      --surface-alt: #ede1d6;
+      --text: #3a131c;
+      --muted: #78535c;
+      --primary: #7a2335;
+      --primary-ink: #ffffff;
+      --border: rgba(58, 19, 28, 0.12);
+      --clay-shadow: 8px 12px 24px rgba(58, 19, 28, 0.09), inset 1px 1px 0 rgba(255, 255, 255, 0.85);
+      --clay-shadow-sm: 4px 6px 12px rgba(58, 19, 28, 0.07);
+    }
+
+    /* 3. Midnight Forest & Gold */
+    [data-theme="midnight-gold"][data-mode="dark"] {
+      --bg: #081214;
+      --surface: #102024;
+      --surface-alt: #162b30;
+      --text: #f4f1ea;
+      --muted: #93aeb2;
+      --primary: #e6c26e;
+      --primary-ink: #081214;
+    }
+    [data-theme="midnight-gold"][data-mode="light"] {
+      --bg: #edf2f2;
+      --surface: #f8fbfb;
+      --surface-alt: #dfebeb;
+      --text: #0f2428;
+      --muted: #4b696e;
+      --primary: #9c7620;
+      --primary-ink: #ffffff;
+      --border: rgba(15, 36, 40, 0.12);
+      --clay-shadow: 8px 12px 24px rgba(15, 36, 40, 0.09), inset 1px 1px 0 rgba(255, 255, 255, 0.9);
+      --clay-shadow-sm: 4px 6px 12px rgba(15, 36, 40, 0.07);
+    }
+
+    /* 4. Dark Sage & Dirty White */
+    [data-theme="sage-white"][data-mode="dark"] {
+      --bg: #151b18;
+      --surface: #1f2824;
+      --surface-alt: #28342f;
+      --text: #ecebe4;
+      --muted: #a4b0a7;
+      --primary: #9bc1a8;
+      --primary-ink: #121815;
+    }
+    [data-theme="sage-white"][data-mode="light"] {
+      --bg: #f1f0ea;
+      --surface: #faf9f5;
+      --surface-alt: #e5e4dc;
+      --text: #222c26;
+      --muted: #58665e;
+      --primary: #3f634e;
+      --primary-ink: #ffffff;
+      --border: rgba(34, 44, 38, 0.12);
+      --clay-shadow: 8px 12px 24px rgba(34, 44, 38, 0.09), inset 1px 1px 0 rgba(255, 255, 255, 0.9);
+      --clay-shadow-sm: 4px 6px 12px rgba(34, 44, 38, 0.07);
+    }
+
+    /* 5. Charcoal & Terracotta */
+    [data-theme="charcoal-terra"][data-mode="dark"] {
+      --bg: #161515;
+      --surface: #222020;
+      --surface-alt: #2d2a2a;
+      --text: #f3ede8;
+      --muted: #b3a7a2;
+      --primary: #e07a5f;
+      --primary-ink: #161515;
+    }
+    [data-theme="charcoal-terra"][data-mode="light"] {
+      --bg: #f5f2ef;
+      --surface: #fffdfc;
+      --surface-alt: #eae4df;
+      --text: #231f1e;
+      --muted: #695e5a;
+      --primary: #b84a32;
+      --primary-ink: #ffffff;
+      --border: rgba(35, 31, 30, 0.12);
+      --clay-shadow: 8px 12px 24px rgba(35, 31, 30, 0.09), inset 1px 1px 0 rgba(255, 255, 255, 0.9);
+      --clay-shadow-sm: 4px 6px 12px rgba(35, 31, 30, 0.07);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100%; overflow-x: hidden; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    /* Layout */
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 248px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border);
+      padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 6px 10px 16px; }
+    .brand-name { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .nav-btn {
+      display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px; border-radius: var(--radius-sm);
+      color: var(--muted); font-size: 14px; font-weight: 600; text-align: left; transition: all .15s ease;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: var(--surface-alt); color: var(--primary); box-shadow: var(--clay-shadow-sm); }
+    .sidebar-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+
+    .main-wrap { flex: 1; min-width: 0; padding: 20px 24px 96px; max-width: 1180px; margin: 0 auto; width: 100%; }
+    .mobile-header {
+      display: none; position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 12px 16px; align-items: center; justify-content: space-between;
+    }
+    .bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: var(--surface);
+      border-top: 1px solid var(--border); padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      justify-content: space-around; align-items: center;
+    }
+    .bnav-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 8px; border-radius: 12px;
+      color: var(--muted); font-size: 11px; font-weight: 600; min-width: 56px;
+    }
+    .bnav-btn.active { color: var(--primary); background: var(--surface-alt); }
+    .bnav-fab {
+      width: 48px; height: 48px; border-radius: 16px; background: var(--primary); color: var(--primary-ink);
+      display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700;
+      box-shadow: var(--clay-shadow-sm);
+    }
+
+    @media (max-width: 860px) {
+      .sidebar { display: none; }
+      .mobile-header { display: flex; }
+      .bottom-nav { display: flex; }
+      .main-wrap { padding: 14px 14px 98px; }
+    }
+
+    /* Typography & Helpers */
+    .page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .page-title { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+    .page-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .xs { font-size: 11px; }
+    .semi { font-weight: 600; }
+    .bold { font-weight: 800; }
+    .text-income { color: var(--income); }
+    .text-expense { color: var(--expense); }
+    .text-transfer { color: var(--transfer); }
+    .text-primary { color: var(--primary); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface); border-radius: var(--radius); padding: 18px; border: 1px solid var(--border);
+      box-shadow: var(--clay-shadow); margin-bottom: 16px;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    @media (max-width: 760px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 26px; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.02em; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px;
+      border-radius: var(--radius-sm); font-size: 13px; font-weight: 700; transition: transform .1s ease, opacity .15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: var(--primary-ink); box-shadow: var(--clay-shadow-sm); }
+    .btn-soft { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(217, 123, 102, 0.16); color: var(--expense); border: 1px solid rgba(217, 123, 102, 0.4); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 12px; background: var(--surface-alt); color: var(--text);
+      border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+
+    .pill-group { display: inline-flex; background: var(--surface-alt); padding: 4px; border-radius: 14px; border: 1px solid var(--border); gap: 4px; flex-wrap: wrap; }
+    .pill-btn { padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .pill-btn.active { background: var(--primary); color: var(--primary-ink); }
+
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
+    .badge-primary { background: rgba(217, 180, 108, 0.18); color: var(--primary); border-color: rgba(217, 180, 108, 0.35); }
+    .badge-income { background: rgba(110, 196, 156, 0.15); color: var(--income); border-color: rgba(110, 196, 156, 0.35); }
+    .badge-expense { background: rgba(217, 123, 102, 0.16); color: var(--expense); border-color: rgba(217, 123, 102, 0.4); }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .input, .select, .textarea {
+      width: 100%; background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 12px; font-size: 14px; outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+
+    /* Lists & Progress */
+    .tx-row {
+      display: flex; align-items: center; gap: 12px; padding: 11px 10px; border-radius: 14px;
+      border-bottom: 1px solid var(--border); cursor: pointer; transition: background .12s;
+    }
+    .tx-row:last-child { border-bottom: none; }
+    .tx-row:hover { background: var(--surface-alt); }
+    .tx-icon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; background: var(--surface-alt); }
+    .tx-icon.income { color: var(--income); background: rgba(110, 196, 156, 0.13); }
+    .tx-icon.expense { color: var(--expense); background: rgba(217, 123, 102, 0.13); }
+    .tx-icon.transfer { color: var(--transfer); background: rgba(122, 167, 199, 0.13); }
+    .tx-body { flex: 1; min-width: 0; }
+    .tx-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tx-meta { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+    .wallet-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    .progress-track { height: 9px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--income); transition: width .25s ease; }
+    .progress-fill.warn { background: var(--warn); }
+    .progress-fill.over { background: var(--expense); }
+
+    .empty-state {
+      text-align: center; padding: 28px 18px; border-radius: 18px; background: var(--surface-alt);
+      border: 1px dashed var(--border); color: var(--muted); font-size: 13px;
+    }
+
+    /* Signature Virtual Cards (NO provider logos) */
+    .wallet-card-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .vcard {
+      position: relative; border-radius: 20px; padding: 18px; color: #ffffff; overflow: hidden; min-height: 176px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .vcard::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(125deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 10px);
+    }
+    .vcard::after {
+      content: ""; position: absolute; top: -45%; right: -20%; width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 65%); pointer-events: none;
+    }
+    .vcard-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; }
+    .vcard-wordmark { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+    .vcard-sub { font-size: 11px; opacity: 0.85; font-weight: 600; }
+    .vcard-chip-row { display: flex; align-items: center; gap: 10px; margin: 10px 0 6px; position: relative; z-index: 1; }
+    .emv-chip {
+      width: 34px; height: 24px; border-radius: 5px;
+      background: linear-gradient(135deg, #f3dc9a 0%, #c89d47 50%, #e7c979 100%);
+      border: 1px solid rgba(0,0,0,0.28); position: relative;
+    }
+    .emv-chip::after {
+      content: ""; position: absolute; inset: 5px 7px; border: 1px solid rgba(0,0,0,0.25); border-radius: 2px;
+    }
+    .vcard-bal { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; position: relative; z-index: 1; }
+    .vcard-foot { display: flex; justify-content: space-between; align-items: flex-end; position: relative; z-index: 1; gap: 8px; }
+    .vcard-last4 { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: 0.14em; opacity: 0.9; }
+    .vcard-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 999px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.22); }
+    .wallet-interest-box {
+      display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding: 8px 12px;
+      border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); color: var(--muted);
+    }
+
+    /* Preset Picker */
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; max-height: 220px; overflow-y: auto; padding: 4px 2px; }
+    .preset-tile {
+      border-radius: 12px; padding: 10px; color: #fff; text-align: left; font-size: 12px; font-weight: 700;
+      border: 2px solid transparent; transition: transform .1s ease, border-color .15s ease; min-height: 58px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .preset-tile.selected { border-color: var(--primary); transform: scale(0.98); }
+
+    /* Calendar */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-dow { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 4px 0; }
+    .cal-cell {
+      aspect-ratio: 1 / 1; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px 4px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-cell.today { border-color: var(--sage); }
+    .cal-cell.selected { border-color: var(--primary); background: rgba(217, 180, 108, 0.16); }
+    .cal-dots { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; }
+    .cal-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+    /* Budget Library */
+    .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 320px; overflow-y: auto; padding: 4px 0; }
+    .lib-item {
+      display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 12px; background: var(--surface-alt);
+      border: 1px solid var(--border); font-size: 12px; font-weight: 600; text-align: left;
+    }
+    .lib-item.selected { border-color: var(--primary); background: rgba(217, 180, 108, 0.16); }
+
+    /* Themes */
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; }
+    .swatch-btn {
+      padding: 12px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface-alt);
+      text-align: left; font-size: 12px; font-weight: 700; display: flex; flex-direction: column; gap: 8px;
+    }
+    .swatch-btn.active { border-color: var(--primary); }
+    .swatch-bar { height: 14px; border-radius: 999px; width: 100%; }
+
+    /* Modals & Drawer */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 100; display: none;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; background: var(--surface);
+      border-radius: 24px; padding: 20px; border: 1px solid var(--border); box-shadow: var(--clay-shadow);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .modal-title { font-size: 18px; font-weight: 800; margin: 0; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); background: var(--surface-alt);
+      color: var(--text); border: 1px solid var(--primary); padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; z-index: 200; box-shadow: var(--clay-shadow); opacity: 0;
+      pointer-events: none; transition: opacity .2s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    /* PIN Lock Screen */
+    .lock-screen {
+      position: fixed; inset: 0; z-index: 300; background: var(--bg); display: none; flex-direction: column;
+      align-items: center; justify-content: center; padding: 24px; text-align: center;
+    }
+    .lock-screen.open { display: flex; }
+  </style>
+</head>
+<body>
+  <!-- Lock Screen -->
+  <div id="lockScreen" class="lock-screen">
+    <div id="lockLogo" style="margin-bottom:14px;"></div>
+    <h1 style="margin:0 0 6px;font-size:24px;">Pitaka Locked</h1>
+    <p class="small muted" style="margin:0 0 18px;">Enter your 4-digit PIN to continue.</p>
+    <input id="pinUnlockInput" type="password" inputmode="numeric" maxlength="4" class="input" style="max-width:180px;text-align:center;font-size:22px;letter-spacing:0.35em;" placeholder="••••" />
+    <div style="margin-top:14px;"><button type="button" id="pinUnlockBtn" class="btn btn-primary">Unlock Pitaka</button></div>
+    <p id="pinError" class="xs text-expense" style="margin-top:10px;"></p>
+  </div>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span id="mobileLogo"></span>
+      <span style="font-size:18px;font-weight:800;letter-spacing:-0.02em;">Pitaka</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button type="button" class="icon-btn" id="mobileModeBtn" title="Toggle Dark/Light">☀</button>
+      <button type="button" class="icon-btn" id="mobileMenuBtn" title="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span id="sidebarLogo"></span>
+        <div>
+          <div class="brand-name">Pitaka</div>
+          <div class="brand-sub">Offline Finance</div>
+        </div>
+      </div>
+      <div id="sidebarNav"></div>
+      <div class="sidebar-foot">
+        <button type="button" class="btn btn-soft btn-sm" id="sidebarModeBtn">Toggle Light / Dark</button>
+      </div>
+    </aside>
+
+    <main class="main-wrap" id="appMain"></main>
+  </div>
+
+  <!-- Mobile Bottom Bar -->
+  <nav class="bottom-nav" id="bottomNav"></nav>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // Safe Service Worker registration (only on http/https and never in sandboxed preview iframe)
+    if (
+      typeof window !== "undefined" &&
+      "serviceWorker" in navigator &&
+      window.location &&
+      /^https?:$/i.test(window.location.protocol) &&
+      window.self === window.top
+    ) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+
+    var STORAGE_KEY = "pitaka_pwa_v3";
+    var memoryFallback = null;
+
+    function safeGetItem(k) {
+      try { return window.localStorage.getItem(k); } catch (e) { return memoryFallback; }
+    }
+    function safeSetItem(k, v) {
+      memoryFallback = v;
+      try { window.localStorage.setItem(k, v); } catch (e) {}
+    }
+    function safeRemoveItem(k) {
+      memoryFallback = null;
+      try { window.localStorage.removeItem(k); } catch (e) {}
+    }
+
+    // Bespoke Pitaka SVG Logo
+    function pitakaLogoSVG(size) {
+      var s = size || 34;
+      return "<svg width='" + s + "' height='" + s + "' viewBox='0 0 64 64' fill='none' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'>" +
+        "<rect width='64' height='64' rx='18' fill='#0d1914' stroke='#d9b46c' stroke-opacity='0.35' stroke-width='2'/>" +
+        "<rect x='11' y='19' width='42' height='28' rx='8' fill='#1c352a' stroke='#d9b46c' stroke-width='2.5'/>" +
+        "<path d='M16 19L34 13C36.5 12.2 39 13.6 39.6 16L40.5 19' fill='#264638' stroke='#d9b46c' stroke-width='2' stroke-linecap='round'/>" +
+        "<circle cx='39' cy='33' r='5.5' fill='#d9b46c'/>" +
+        "<circle cx='39' cy='33' r='2.4' fill='#0d1914'/>" +
+      "</svg>";
+    }
+
+    // Themes
+    var THEMES = [
+      { id: "forest-clay", name: "Dark Green Clay", bar: "linear-gradient(90deg,#0d1914,#1c352a,#d9b46c)" },
+      { id: "maroon-cream", name: "Maroon & Cream", bar: "linear-gradient(90deg,#2d161c,#7a2335,#e0b878)" },
+      { id: "midnight-gold", name: "Midnight Forest & Gold", bar: "linear-gradient(90deg,#081214,#162b30,#e6c26e)" },
+      { id: "sage-white", name: "Dark Sage & Dirty White", bar: "linear-gradient(90deg,#151b18,#3f634e,#f1f0ea)" },
+      { id: "charcoal-terra", name: "Charcoal & Terracotta", bar: "linear-gradient(90deg,#161515,#2d2a2a,#e07a5f)" }
+    ];
+
+    // 2026 Philippine Wallet & Card Presets (NO provider inline SVG logos)
+    var WALLET_PRESETS = [
+      // Digital Banks
+      { name: "Maya Bank", group: "Digital Banks", type: "bank", rate: 3.5, tag: "VISA", grad: "linear-gradient(135deg,#0f2f24 0%,#126b49 55%,#0a1e17 100%)", dot: "#19a974" },
+      { name: "GoTyme Bank", group: "Digital Banks", type: "bank", rate: 3.5, tag: "VISA", grad: "linear-gradient(135deg,#093040 0%,#0f6c80 55%,#061b24 100%)", dot: "#00c2d1" },
+      { name: "MariBank / SeaBank", group: "Digital Banks", type: "bank", rate: 4.0, tag: "SAVINGS", grad: "linear-gradient(135deg,#5a2204 0%,#d9661a 55%,#2e1002 100%)", dot: "#f27121" },
+      { name: "Tonik Bank", group: "Digital Banks", type: "bank", rate: 4.0, tag: "STASH", grad: "linear-gradient(135deg,#2a124c 0%,#6633aa 55%,#180a2c 100%)", dot: "#9b5de5" },
+      { name: "CIMB Bank PH", group: "Digital Banks", type: "bank", rate: 2.5, tag: "UPSAVE", grad: "linear-gradient(135deg,#4f0b12 0%,#a6192e 55%,#2b0509 100%)", dot: "#d92b3a" },
+      { name: "UNO Digital Bank", group: "Digital Banks", type: "bank", rate: 3.75, tag: "SAVINGS", grad: "linear-gradient(135deg,#0c2246 0%,#265aa8 55%,#08142a 100%)", dot: "#3a7bd5" },
+      { name: "UnionDigital Bank", group: "Digital Banks", type: "bank", rate: 3.0, tag: "SAVINGS", grad: "linear-gradient(135deg,#4a2006 0%,#c85a12 55%,#261003 100%)", dot: "#f28524" },
+      { name: "OwnBank", group: "Digital Banks", type: "bank", rate: 4.5, tag: "OWN IT", grad: "linear-gradient(135deg,#0b2e36 0%,#1a7582 55%,#071b20 100%)", dot: "#2ec4b6" },
+      { name: "NetBank", group: "Digital Banks", type: "bank", rate: 4.0, tag: "SAVINGS", grad: "linear-gradient(135deg,#12293e 0%,#2c618a 55%,#0a1824 100%)", dot: "#4a90e2" },
+      { name: "OFBank", group: "Digital Banks", type: "bank", rate: 2.5, tag: "LANDBANK", grad: "linear-gradient(135deg,#0f3322 0%,#227a4d 55%,#0a2015 100%)", dot: "#2ea062" },
+      { name: "BanKo TODO Savings", group: "Digital Banks", type: "bank", rate: 5.0, tag: "BPI BANKO", grad: "linear-gradient(135deg,#521010 0%,#b8332a 55%,#2a0808 100%)", dot: "#e04f46" },
+      { name: "Salmon Bank", group: "Digital Banks", type: "bank", rate: 6.0, tag: "SAVINGS", grad: "linear-gradient(135deg,#5c221d 0%,#cc5a4b 55%,#30110e 100%)", dot: "#f07a67" },
+
+      // Traditional Banks
+      { name: "BDO", group: "Traditional Banks", type: "bank", rate: 0.125, tag: "MASTERCARD", grad: "linear-gradient(135deg,#0a224d 0%,#0f4496 55%,#071530 100%)", dot: "#1a66cc" },
+      { name: "BPI", group: "Traditional Banks", type: "bank", rate: 0.0625, tag: "MASTERCARD", grad: "linear-gradient(135deg,#4f0c14 0%,#9e1f2e 55%,#28060a 100%)", dot: "#b82334" },
+      { name: "Metrobank", group: "Traditional Banks", type: "bank", rate: 0.0625, tag: "VISA", grad: "linear-gradient(135deg,#0c2142 0%,#1d4b8c 55%,#071326 100%)", dot: "#2b6cb0" },
+      { name: "LandBank", group: "Traditional Banks", type: "bank", rate: 0.1, tag: "VISA", grad: "linear-gradient(135deg,#0e331f 0%,#1d7a47 55%,#081f13 100%)", dot: "#2a9d5c" },
+      { name: "RCBC", group: "Traditional Banks", type: "bank", rate: 0.15, tag: "VISA", grad: "linear-gradient(135deg,#0c2a42 0%,#1e6596 55%,#071826 100%)", dot: "#3182ce" },
+      { name: "PNB", group: "Traditional Banks", type: "bank", rate: 0.1, tag: "MASTERCARD", grad: "linear-gradient(135deg,#12243e 0%,#26497a 55%,#0a1424 100%)", dot: "#3b6bb5" },
+      { name: "UnionBank", group: "Traditional Banks", type: "bank", rate: 0.1, tag: "VISA", grad: "linear-gradient(135deg,#4a1e04 0%,#e06b12 55%,#261002 100%)", dot: "#f28123" },
+      { name: "Security Bank", group: "Traditional Banks", type: "bank", rate: 0.125, tag: "MASTERCARD", grad: "linear-gradient(135deg,#0f2a3d 0%,#1f618a 55%,#091a26 100%)", dot: "#2e86c1" },
+
+      // E-Wallets
+      { name: "GCash", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#003d99 0%,#007dfe 55%,#002666 100%)", dot: "#007dfe" },
+      { name: "Maya Wallet", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#0c1c16 0%,#14382b 55%,#06100c 100%)", dot: "#24d18b" },
+      { name: "GrabPay", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#053d1e 0%,#00b14f 55%,#032110 100%)", dot: "#00b14f" },
+      { name: "ShopeePay", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#6b1e0a 0%,#ee4d2d 55%,#3b1005 100%)", dot: "#ee4d2d" },
+      { name: "Lazada Wallet", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#0c1a5c 0%,#3c48c9 55%,#070e33 100%)", dot: "#5c6bc0" },
+      { name: "Coins.ph", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#0b2a4f 0%,#1f6feb 55%,#06182e 100%)", dot: "#2f81f7" },
+      { name: "PayPal", group: "E-Wallets", type: "ewallet", rate: 0, tag: "GLOBAL", grad: "linear-gradient(135deg,#001d5c 0%,#0052cc 55%,#001033 100%)", dot: "#0070ba" },
+
+      // BNPL & PayLater
+      { name: "SPayLater", group: "BNPL", type: "bnpl", rate: 0, tag: "PAYLATER", grad: "linear-gradient(135deg,#5e1d0b 0%,#d94929 55%,#2e0e05 100%)", dot: "#ee4d2d" },
+      { name: "LazPayLater", group: "BNPL", type: "bnpl", rate: 0, tag: "PAYLATER", grad: "linear-gradient(135deg,#121a52 0%,#3c44b8 55%,#0a0e2e 100%)", dot: "#5c6bc0" },
+      { name: "TikTok PayLater", group: "BNPL", type: "bnpl", rate: 0, tag: "PAYLATER", grad: "linear-gradient(135deg,#111111 0%,#262626 55%,#000000 100%)", dot: "#fe2c55" },
+      { name: "GrabPayLater", group: "BNPL", type: "bnpl", rate: 0, tag: "PAYLATER", grad: "linear-gradient(135deg,#07331b 0%,#0e8a45 55%,#041c0f 100%)", dot: "#00b14f" },
+      { name: "GGives", group: "BNPL", type: "bnpl", rate: 0, tag: "INSTALLMENT", grad: "linear-gradient(135deg,#072d6e 0%,#1262db 55%,#04183d 100%)", dot: "#2d81f7" },
+      { name: "BillEase", group: "BNPL", type: "bnpl", rate: 0, tag: "BNPL", grad: "linear-gradient(135deg,#0b254a 0%,#1d60b8 55%,#06152b 100%)", dot: "#3182ce" },
+      { name: "Atome", group: "BNPL", type: "bnpl", rate: 0, tag: "PAY IN 3", grad: "linear-gradient(135deg,#1a1f16 0%,#3e4d29 55%,#0f120c 100%)", dot: "#a3e635" },
+      { name: "Home Credit Qwarta", group: "BNPL", type: "bnpl", rate: 0, tag: "BNPL", grad: "linear-gradient(135deg,#520c11 0%,#b81d29 55%,#2b0609 100%)", dot: "#e11d48" },
+
+      // Cash & Credit
+      { name: "Cash on Hand", group: "Cash & Credit", type: "cash", rate: 0, tag: "CASH", grad: "linear-gradient(135deg,#193326 0%,#2d5c45 55%,#0f1f17 100%)", dot: "#6ec49c" },
+      { name: "Credit Card", group: "Cash & Credit", type: "credit", rate: 0, tag: "CREDIT", grad: "linear-gradient(135deg,#212124 0%,#44444a 55%,#121214 100%)", dot: "#d9b46c" }
+    ];
+
+    // 60+ Budget Category Library (12 groups)
+    var BUDGET_LIBRARY = [
+      { name: "Groceries", group: "Food & Dining", icon: "🛒", color: "#6ec49c", limit: 6000 },
+      { name: "Eating Out", group: "Food & Dining", icon: "🍽️", color: "#e07a5f", limit: 2500 },
+      { name: "Coffee & Milk Tea", group: "Food & Dining", icon: "☕", color: "#d9b46c", limit: 1200 },
+      { name: "Food Delivery", group: "Food & Dining", icon: "🛵", color: "#ee4d2d", limit: 1500 },
+      { name: "Snacks & Treats", group: "Food & Dining", icon: "🍪", color: "#f4a261", limit: 800 },
+      { name: "Work Lunches", group: "Food & Dining", icon: "🍱", color: "#7da68d", limit: 2200 },
+
+      { name: "Rent / Mortgage", group: "Housing", icon: "🏠", color: "#7aa7c7", limit: 10000 },
+      { name: "HOA / Condo Dues", group: "Housing", icon: "🏢", color: "#5c8bb0", limit: 2500 },
+      { name: "Home Maintenance", group: "Housing", icon: "🔧", color: "#9eb3a7", limit: 1500 },
+      { name: "Furniture & Decor", group: "Housing", icon: "🛋️", color: "#c99768", limit: 2000 },
+      { name: "Laundry & Cleaning", group: "Housing", icon: "🧺", color: "#64b5f6", limit: 1000 },
+
+      { name: "Electricity (Meralco)", group: "Utilities", icon: "⚡", color: "#f2c14e", limit: 3500 },
+      { name: "Water Bill", group: "Utilities", icon: "💧", color: "#4fc3f7", limit: 600 },
+      { name: "Home Fiber Internet", group: "Utilities", icon: "📶", color: "#7aa7c7", limit: 1699 },
+      { name: "Mobile Load / Plan", group: "Utilities", icon: "📱", color: "#81c784", limit: 600 },
+      { name: "Cooking Gas (LPG)", group: "Utilities", icon: "🔥", color: "#e57373", limit: 1000 },
+
+      { name: "Commute / Jeep / MRT", group: "Transport", icon: "🚌", color: "#7da68d", limit: 1500 },
+      { name: "Grab / Angkas / JoyRide", group: "Transport", icon: "🚕", color: "#00b14f", limit: 2000 },
+      { name: "Fuel / Gas", group: "Transport", icon: "⛽", color: "#e07a5f", limit: 3000 },
+      { name: "Parking & Toll (RFID)", group: "Transport", icon: "🛣️", color: "#90a4ae", limit: 1000 },
+      { name: "Car / Motor Maintenance", group: "Transport", icon: "🚗", color: "#b08968", limit: 2000 },
+
+      { name: "Doctor & Checkups", group: "Health", icon: "🩺", color: "#6ec49c", limit: 1500 },
+      { name: "Medicines & Vitamins", group: "Health", icon: "💊", color: "#ef5350", limit: 1200 },
+      { name: "Dental Care", group: "Health", icon: "🦷", color: "#80deea", limit: 1000 },
+      { name: "Gym & Fitness", group: "Health", icon: "💪", color: "#d9b46c", limit: 1500 },
+      { name: "Mental Wellness", group: "Health", icon: "🧘", color: "#a5d6a7", limit: 1000 },
+
+      { name: "Haircut & Salon", group: "Personal Care", icon: "💇", color: "#ce93d8", limit: 600 },
+      { name: "Skincare & Makeup", group: "Personal Care", icon: "🧴", color: "#f48fb1", limit: 1500 },
+      { name: "Toiletries", group: "Personal Care", icon: "🧼", color: "#80cbc4", limit: 800 },
+      { name: "Clothing & Shoes", group: "Personal Care", icon: "👕", color: "#9fa8da", limit: 2000 },
+      { name: "Accessories", group: "Personal Care", icon: "⌚", color: "#d9b46c", limit: 1000 },
+
+      { name: "Online Shopping", group: "Shopping", icon: "🛍️", color: "#ee4d2d", limit: 2500 },
+      { name: "Electronics & Gadgets", group: "Shopping", icon: "💻", color: "#7aa7c7", limit: 3000 },
+      { name: "Books & Stationery", group: "Shopping", icon: "📚", color: "#a1887f", limit: 600 },
+      { name: "Home Appliances", group: "Shopping", icon: "🔌", color: "#90a4ae", limit: 2000 },
+      { name: "Hobbies & Crafts", group: "Shopping", icon: "🎨", color: "#f4a261", limit: 1000 },
+
+      { name: "Streaming (Netflix/Spotify)", group: "Entertainment", icon: "🎬", color: "#e50914", limit: 600 },
+      { name: "Movies & Concerts", group: "Entertainment", icon: "🎟️", color: "#d9b46c", limit: 1200 },
+      { name: "Gaming & Top-Ups", group: "Entertainment", icon: "🎮", color: "#9b5de5", limit: 800 },
+      { name: "Night Out & Social", group: "Entertainment", icon: "🎉", color: "#ff8a65", limit: 1500 },
+      { name: "Weekend Trips", group: "Entertainment", icon: "🗺️", color: "#4db6ac", limit: 2500 },
+
+      { name: "Credit Card Payment", group: "Debt & BNPL", icon: "💳", color: "#d97b66", limit: 5000 },
+      { name: "SPayLater / LazPayLater", group: "Debt & BNPL", icon: "📦", color: "#ee4d2d", limit: 2500 },
+      { name: "TikTok / Grab PayLater", group: "Debt & BNPL", icon: "⏳", color: "#fe2c55", limit: 1500 },
+      { name: "Hulugan / Installments", group: "Debt & BNPL", icon: "🧾", color: "#e0b354", limit: 3000 },
+      { name: "Personal Loans", group: "Debt & BNPL", icon: "🏦", color: "#b84a32", limit: 4000 },
+
+      { name: "Emergency Fund (Ipon)", group: "Savings & Invest", icon: "🛡️", color: "#6ec49c", limit: 5000 },
+      { name: "MP2 / Mutual Funds", group: "Savings & Invest", icon: "📈", color: "#2ea062", limit: 3000 },
+      { name: "Stocks / Crypto", group: "Savings & Invest", icon: "🪙", color: "#d9b46c", limit: 2000 },
+      { name: "Insurance / HMO", group: "Savings & Invest", icon: "📄", color: "#7aa7c7", limit: 2500 },
+      { name: "Retirement Fund", group: "Savings & Invest", icon: "🌳", color: "#7da68d", limit: 2000 },
+
+      { name: "Parents / Family Support", group: "Family & Pets", icon: "👨‍👩‍👧", color: "#6ec49c", limit: 5000 },
+      { name: "Tuition & Education", group: "Family & Pets", icon: "🎓", color: "#7aa7c7", limit: 3000 },
+      { name: "Kids Allowance", group: "Family & Pets", icon: "🧒", color: "#f4a261", limit: 2000 },
+      { name: "Pet Food & Treats", group: "Family & Pets", icon: "🐾", color: "#c99768", limit: 1500 },
+      { name: "Vet & Pet Care", group: "Family & Pets", icon: "🐶", color: "#e07a5f", limit: 1000 },
+
+      { name: "Flights & Hotels", group: "Travel & Giving", icon: "✈️", color: "#4fc3f7", limit: 4000 },
+      { name: "Gifts & Birthdays", group: "Travel & Giving", icon: "🎁", color: "#f48fb1", limit: 1200 },
+      { name: "Tithes / Donations", group: "Travel & Giving", icon: "❤️", color: "#e57373", limit: 1000 },
+      { name: "Government (SSS/PhilHealth)", group: "Travel & Giving", icon: "🏛️", color: "#90a4ae", limit: 1500 },
+      { name: "Miscellaneous / Buffer", group: "Travel & Giving", icon: "📌", color: "#9eb3a7", limit: 1500 }
+    ];
+
+    var CURRENCY_SYMBOLS = { PHP: "₱", USD: "$", EUR: "€", JPY: "¥", SGD: "S$" };
+    var COLOR_CHOICES = ["#6ec49c","#d9b46c","#7aa7c7","#d97b66","#7da68d","#e0b354","#9b5de5","#ee4d2d","#00b14f","#007dfe","#fe2c55","#f48fb1","#4fc3f7","#c99768","#90a4ae","#a3e635"];
+
+    // Clean Empty State (No sample data)
+    function buildEmptyState(keepPrefs) {
+      return {
+        settings: {
+          theme: keepPrefs && state && state.settings ? state.settings.theme : "forest-clay",
+          mode: keepPrefs && state && state.settings ? state.settings.mode : "dark",
+          currency: keepPrefs && state && state.settings ? state.settings.currency : "PHP",
+          cycle: "monthly",
+          expectedPaycheck: 0,
+          enableMaya: false,
+          pin: ""
+        },
+        wallets: [],
+        categories: [],
+        transactions: [],
+        bills: [],
+        goals: [],
+        mayaPayments: []
+      };
+    }
+
+    var state = loadState();
+    var currentTab = "home";
+    var unlocked = !state.settings.pin;
+    var actFilter = { type: "all", q: "" };
+    var calState = { year: new Date().getFullYear(), month: new Date().getMonth(), view: "month", selectedDate: todayISO() };
+    var budgetFilter = { status: "all", group: "all", sort: "name" };
+    var mayaFilter = "all";
+
+    function loadState() {
+      var raw = safeGetItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.settings && Array.isArray(parsed.wallets)) return parsed;
+        } catch (e) {}
+      }
+      return buildEmptyState(false);
+    }
+
+    function saveState() {
+      safeSetItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.settings.theme || "forest-clay");
+      document.documentElement.setAttribute("data-mode", state.settings.mode || "dark");
+    }
+
+    function uid(prefix) { return prefix + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6); }
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function sym() { return CURRENCY_SYMBOLS[state.settings.currency || "PHP"] || "₱"; }
+    function money(n) {
+      var v = Number(n) || 0;
+      return (v < 0 ? "-" : "") + sym() + Math.abs(v).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function moneyShort(n) {
+      var v = Number(n) || 0;
+      return (v < 0 ? "-" : "") + sym() + Math.abs(v).toLocaleString("en-PH", { maximumFractionDigits: 0 });
+    }
+    function todayISO() {
+      var d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    function showToast(msg) {
+      var el = document.getElementById("toastEl");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(function () { el.classList.remove("show"); }, 2600);
+    }
+
+    function openModal(html) {
+      var bd = document.getElementById("modalBackdrop");
+      var ct = document.getElementById("modalContent");
+      ct.innerHTML = html;
+      bd.classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+    document.getElementById("modalBackdrop").addEventListener("click", function (e) {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+
+    function getNavItems() {
+      var items = [
+        { id: "home", label: "Home", icon: "🏠" },
+        { id: "activity", label: "Activity", icon: "⇄" },
+        { id: "calendar", label: "Calendar", icon: "📅" },
+        { id: "budgets", label: "Budgets", icon: "📊" },
+        { id: "wallets", label: "Bills & Wallets", icon: "💳" },
+        { id: "goals", label: "Goals (Ipon)", icon: "🎯" }
+      ];
+      if (state.settings.enableMaya) items.push({ id: "maya", label: "Maya Mini", icon: "💚" });
+      items.push({ id: "settings", label: "Settings", icon: "⚙" });
+      return items;
+    }
+
+    function computeMetrics() {
+      var liquid = 0, debt = 0;
+      state.wallets.forEach(function (w) {
+        if (w.type === "credit" || w.type === "bnpl") debt += Math.max(0, Number(w.balance) || 0);
+        else liquid += Number(w.balance) || 0;
+      });
+      var unpaidBills = state.bills.filter(function (b) { return !b.paid; }).reduce(function (s, b) { return s + (Number(b.amount) || 0); }, 0);
+      var lockedIpon = state.goals.filter(function (g) { return g.locked; }).reduce(function (s, g) { return s + (Number(g.saved) || 0); }, 0);
+      var netWorth = liquid - debt;
+      var safeToSpend = liquid - unpaidBills - lockedIpon;
+      return { liquid: liquid, debt: debt, unpaidBills: unpaidBills, lockedIpon: lockedIpon, netWorth: netWorth, safeToSpend: safeToSpend };
+    }
+
+    function getWalletById(id) {
+      for (var i = 0; i < state.wallets.length; i++) if (state.wallets[i].id === id) return state.wallets[i];
+      return null;
+    }
+    function getCatById(id) {
+      for (var i = 0; i < state.categories.length; i++) if (state.categories[i].id === id) return state.categories[i];
+      return null;
+    }
+
+    function renderBankCard(w, previewMode) {
+      var isDebt = w.type === "credit" || w.type === "bnpl";
+      var grad = w.grad || "linear-gradient(135deg,#162a21 0%,#264838 100%)";
+      var last4 = w.last4 ? String(w.last4).slice(-4) : "••••";
+      var balLabel = isDebt ? "Owed" : "Balance";
+      var rateNum = Number(w.rate) || 0;
+      var tag = w.tag || (isDebt ? w.type.toUpperCase() : "CARD");
+      return "<div class='vcard' style='background:" + esc(grad) + ";'>" +
+        "<div class='vcard-top'>" +
+          "<div><div class='vcard-wordmark'>" + esc(w.name || "New Wallet") + "</div><div class='vcard-sub'>" + esc(w.group || w.type || "") + (rateNum > 0 && !isDebt ? " • " + rateNum + "% p.a." : "") + "</div></div>" +
+          (previewMode ? "" : "<button type='button' class='btn btn-sm' style='background:rgba(0,0,0,0.28);color:#fff;border:1px solid rgba(255,255,255,0.22);' data-edit-wallet='" + esc(w.id) + "'>Edit</button>") +
+        "</div>" +
+        "<div class='vcard-chip-row'>" +
+          (w.type !== "cash" ? "<div class='emv-chip'></div>" : "") +
+          "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.85)' stroke-width='2' stroke-linecap='round'><path d='M8.5 16.5a5 5 0 0 1 0-9'/><path d='M12 19a9 9 0 0 1 0-14'/><path d='M15.5 21.5a13 13 0 0 1 0-19'/></svg>" +
+        "</div>" +
+        "<div class='vcard-bal num'>" + money(w.balance || 0) + "</div>" +
+        "<div class='vcard-foot'>" +
+          "<span class='vcard-last4'>" + balLabel.toUpperCase() + " •••• " + esc(last4) + "</span>" +
+          "<span class='vcard-tag'>" + esc(tag) + "</span>" +
+        "</div>" +
+      "</div>";
+    }
+
+    function renderTxRow(t) {
+      var w = getWalletById(t.walletId);
+      var c = getCatById(t.categoryId);
+      var icon = t.type === "income" ? "↓" : (t.type === "transfer" ? "⇄" : (c ? c.icon : "↑"));
+      var cls = t.type === "income" ? "income" : (t.type === "transfer" ? "transfer" : "expense");
+      var sign = t.type === "income" ? "+" : (t.type === "expense" ? "-" : "");
+      return "<div class='tx-row' data-edit-tx='" + esc(t.id) + "'>" +
+        "<div class='tx-icon " + cls + "'>" + icon + "</div>" +
+        "<div class='tx-body'>" +
+          "<div class='tx-title'>" + esc(t.title || (c ? c.name : t.type)) + "</div>" +
+          "<div class='tx-meta'>" +
+            "<span>" + esc(t.date) + "</span>" +
+            (w ? "<span>• <span class='wallet-dot' style='background:" + esc(w.dot || "#6ec49c") + ";'></span> " + esc(w.name) + "</span>" : "") +
+            (c ? "<span>• " + esc(c.name) + "</span>" : "") +
+            (t.splits && t.splits.length ? "<span class='badge'>Split</span>" : "") +
+          "</div>" +
+        "</div>" +
+        "<div class='num semi " + (t.type === "income" ? "text-income" : (t.type === "expense" ? "text-expense" : "text-transfer")) + "'>" + sign + money(t.amount) + "</div>" +
+      "</div>";
+    }
+
+    function spendingByCategory() {
+      var map = {};
+      var now = new Date();
+      var ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+      var isCutoff = state.settings.cycle === "cutoff";
+      var day = now.getDate();
+      state.transactions.forEach(function (t) {
+        if (t.type !== "expense") return;
+        if (t.date && t.date.slice(0, 7) !== ym) return;
+        if (isCutoff && t.date) {
+          var td = parseInt(t.date.slice(8, 10), 10);
+          if (day <= 15 && td > 15) return;
+          if (day > 15 && td <= 15) return;
+        }
+        if (t.splits && t.splits.length) {
+          t.splits.forEach(function (sp) {
+            var k = sp.categoryId || "uncat";
+            map[k] = (map[k] || 0) + (Number(sp.amount) || 0);
+          });
+        } else {
+          var k = t.categoryId || "uncat";
+          map[k] = (map[k] || 0) + (Number(t.amount) || 0);
+        }
+      });
+      return map;
+    }
+
+    function renderDonutSVG(spendMap) {
+      var entries = Object.keys(spendMap).map(function (k) {
+        var c = getCatById(k);
+        return { name: c ? c.name : "Other", val: spendMap[k], color: c ? c.color : "#7da68d" };
+      }).filter(function (e) { return e.val > 0; }).sort(function (a, b) { return b.val - a.val; });
+      var total = entries.reduce(function (s, e) { return s + e.val; }, 0);
+      if (total <= 0) {
+        return "<div class='empty-state'>No expenses logged this period yet.</div>";
+      }
+      var r = 52, circ = 2 * Math.PI * r, offset = 0;
+      var slices = entries.map(function (e) {
+        var len = (e.val / total) * circ;
+        var str = "<circle cx='70' cy='70' r='" + r + "' fill='none' stroke='" + esc(e.color) + "' stroke-width='18' stroke-dasharray='" + len.toFixed(2) + " " + circ.toFixed(2) + "' stroke-dashoffset='" + (-offset).toFixed(2) + "' transform='rotate(-90 70 70)' />";
+        offset += len;
+        return str;
+      }).join("");
+      var legend = entries.slice(0, 5).map(function (e) {
+        return "<div style='display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:5px;'>" +
+          "<span style='display:flex;align-items:center;gap:6px;'><span class='wallet-dot' style='background:" + esc(e.color) + ";'></span>" + esc(e.name) + "</span>" +
+          "<span class='num semi'>" + moneyShort(e.val) + " (" + Math.round((e.val / total) * 100) + "%)</span>" +
+        "</div>";
+      }).join("");
+      return "<div style='display:flex;align-items:center;gap:16px;flex-wrap:wrap;'>" +
+        "<svg width='140' height='140' viewBox='0 0 140 140' style='flex-shrink:0;'>" + slices +
+          "<text x='70' y='66' text-anchor='middle' fill='var(--muted)' font-size='10' font-weight='700'>SPENT</text>" +
+          "<text x='70' y='83' text-anchor='middle' fill='var(--text)' font-size='14' font-weight='800'>" + esc(moneyShort(total)) + "</text>" +
+        "</svg>" +
+        "<div style='flex:1;min-width:160px;'>" + legend + "</div>" +
+      "</div>";
+    }
+
+    // ============ RENDER VIEWS ============
+    function renderHome() {
+      var m = computeMetrics();
+      var spendMap = spendingByCategory();
+      var upcomingBills = state.bills.filter(function (b) { return !b.paid; }).sort(function (a, b) { return (a.dueDate || "").localeCompare(b.dueDate || ""); }).slice(0, 4);
+      var recentTx = state.transactions.slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); }).slice(0, 5);
+
+      return "<div class='page-head'>" +
+        "<div><h1 class='page-title'>Dashboard</h1><div class='page-sub'>Your private offline cash flow snapshot</div></div>" +
+        "<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;'>" +
+          "<div class='pill-group'>" +
+            "<button type='button' class='pill-btn " + (state.settings.cycle === "monthly" ? "active" : "") + "' data-cycle='monthly'>Monthly</button>" +
+            "<button type='button' class='pill-btn " + (state.settings.cycle === "cutoff" ? "active" : "") + "' data-cycle='cutoff'>15-Day</button>" +
+          "</div>" +
+          "<button type='button' class='btn btn-primary btn-sm' id='homeAddBtn'>+ Add Transaction</button>" +
+        "</div>" +
+      "</div>" +
+
+      "<div class='grid-3'>" +
+        "<div class='card'><div class='stat-label'>Total Net Worth</div><div class='stat-val num'>" + money(m.netWorth) + "</div><div class='xs muted'>Liquid " + moneyShort(m.liquid) + " − Debt " + moneyShort(m.debt) + "</div></div>" +
+        "<div class='card'><div class='stat-label'>Safe to Spend</div><div class='stat-val num " + (m.safeToSpend >= 0 ? "text-income" : "text-expense") + "'>" + money(m.safeToSpend) + "</div><div class='xs muted'>After bills &amp; locked Ipon</div></div>" +
+        "<div class='card'><div class='stat-label'>Upcoming Unpaid Bills</div><div class='stat-val num text-primary'>" + money(m.unpaidBills) + "</div><div class='xs muted'>Locked Ipon: " + moneyShort(m.lockedIpon) + "</div></div>" +
+      "</div>" +
+
+      "<div class='grid-2'>" +
+        "<div class='card'><div class='card-header'><h2 class='card-title'>Spending Breakdown</h2><span class='badge'>" + (state.settings.cycle === "cutoff" ? "15-Day Cutoff" : "This Month") + "</span></div>" + renderDonutSVG(spendMap) + "</div>" +
+        "<div class='card'><div class='card-header'><h2 class='card-title'>Upcoming Bills</h2><button type='button' class='btn btn-soft btn-sm' data-nav='wallets'>Manage</button></div>" +
+          (upcomingBills.length ? upcomingBills.map(function (b) {
+            return "<div class='tx-row' style='cursor:default;'>" +
+              "<div class='tx-icon expense'>🧾</div>" +
+              "<div class='tx-body'><div class='tx-title'>" + esc(b.name) + "</div><div class='tx-meta'>Due " + esc(b.dueDate) + (b.installment ? " • " + b.paidCount + "/" + b.totalCount : "") + "</div></div>" +
+              "<div style='display:flex;align-items:center;gap:8px;'><span class='num semi'>" + moneyShort(b.amount) + "</span><button type='button' class='btn btn-soft btn-sm' data-pay-bill='" + esc(b.id) + "'>Pay</button></div>" +
+            "</div>";
+          }).join("") : "<div class='empty-state'><div style='margin-bottom:8px;'>No unpaid bills yet.</div><button type='button' class='btn btn-soft btn-sm' data-nav='wallets'>+ Add Bill</button></div>") +
+        "</div>" +
+      "</div>" +
+
+      "<div class='card'><div class='card-header'><h2 class='card-title'>Recent Activity</h2><button type='button' class='btn btn-soft btn-sm' data-nav='activity'>View All</button></div>" +
+        (recentTx.length ? recentTx.map(renderTxRow).join("") : "<div class='empty-state'><div style='margin-bottom:10px;'>Welcome to Pitaka! Start fresh by adding a wallet or logging your first transaction.</div><div style='display:flex;gap:8px;justify-content:center;flex-wrap:wrap;'><button type='button' class='btn btn-soft btn-sm' data-nav='wallets'>+ Add Wallet</button><button type='button' class='btn btn-primary btn-sm' id='homeEmptyAddBtn'>+ Add Transaction</button></div></div>") +
+      "</div>";
+    }
+
+    function renderActivity() {
+      var list = state.transactions.slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
+      if (actFilter.type !== "all") list = list.filter(function (t) { return t.type === actFilter.type; });
+      if (actFilter.q.trim()) {
+        var q = actFilter.q.trim().toLowerCase();
+        list = list.filter(function (t) {
+          var c = getCatById(t.categoryId);
+          var w = getWalletById(t.walletId);
+          return (t.title || "").toLowerCase().indexOf(q) !== -1 ||
+            (c && c.name.toLowerCase().indexOf(q) !== -1) ||
+            (w && w.name.toLowerCase().indexOf(q) !== -1);
+        });
+      }
+      return "<div class='page-head'>" +
+        "<div><h1 class='page-title'>Activity</h1><div class='page-sub'>Search, filter, and split receipts</div></div>" +
+        "<button type='button' class='btn btn-primary btn-sm' id='actAddBtn'>+ Add Transaction</button>" +
+      "</div>" +
+      "<div class='card'>" +
+        "<div style='display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;'>" +
+          "<div class='pill-group'>" +
+            ["all","expense","income","transfer"].map(function (tp) {
+              var lbl = tp === "all" ? "All" : tp.charAt(0).toUpperCase() + tp.slice(1);
+              return "<button type='button' class='pill-btn " + (actFilter.type === tp ? "active" : "") + "' data-act-type='" + tp + "'>" + lbl + "</button>";
+            }).join("") +
+          "</div>" +
+          "<input id='actSearchInput' class='input' style='flex:1;min-width:180px;' placeholder='Search merchant, wallet, or category...' value='" + esc(actFilter.q) + "' />" +
+        "</div>" +
+        (list.length ? list.map(renderTxRow).join("") : "<div class='empty-state'><div style='margin-bottom:8px;'>No transactions found.</div><button type='button' class='btn btn-primary btn-sm' id='actEmptyAddBtn'>+ Add Transaction</button></div>") +
+      "</div>";
+    }
+
+    function renderCalendar() {
+      var y = calState.year, m = calState.month;
+      var monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      var firstDay = new Date(y, m, 1).getDay();
+      var daysInMonth = new Date(y, m + 1, 0).getDate();
+      var tISO = todayISO();
+
+      var dayMap = {};
+      state.transactions.forEach(function (t) {
+        if (!t.date) return;
+        if (!dayMap[t.date]) dayMap[t.date] = { exp: false, inc: false, tr: false, bill: false };
+        if (t.type === "expense") dayMap[t.date].exp = true;
+        if (t.type === "income") dayMap[t.date].inc = true;
+        if (t.type === "transfer") dayMap[t.date].tr = true;
+      });
+      state.bills.forEach(function (b) {
+        if (!b.dueDate) return;
+        if (!dayMap[b.dueDate]) dayMap[b.dueDate] = { exp: false, inc: false, tr: false, bill: false };
+        dayMap[b.dueDate].bill = true;
+      });
+
+      var cells = "";
+      for (var i = 0; i < firstDay; i++) cells += "<div class='cal-cell empty'></div>";
+      for (var d = 1; d <= daysInMonth; d++) {
+        var iso = y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+        var info = dayMap[iso] || {};
+        var cls = "cal-cell" + (iso === tISO ? " today" : "") + (iso === calState.selectedDate ? " selected" : "");
+        var dots = (info.exp ? "<span class='cal-dot' style='background:var(--expense);'></span>" : "") +
+          (info.inc ? "<span class='cal-dot' style='background:var(--income);'></span>" : "") +
+          (info.tr ? "<span class='cal-dot' style='background:var(--transfer);'></span>" : "") +
+          (info.bill ? "<span class='cal-dot' style='background:var(--primary);'></span>" : "");
+        cells += "<button type='button' class='" + cls + "' data-cal-day='" + iso + "'><span>" + d + "</span><span class='cal-dots'>" + dots + "</span></button>";
+      }
+
+      var selTx = state.transactions.filter(function (t) { return t.date === calState.selectedDate; });
+      var selBills = state.bills.filter(function (b) { return b.dueDate === calState.selectedDate; });
+      var netDay = selTx.reduce(function (s, t) {
+        return s + (t.type === "income" ? Number(t.amount) : (t.type === "expense" ? -Number(t.amount) : 0));
+      }, 0);
+
+      // 30-day Upcoming
+      var now = new Date();
+      var plus30 = new Date(now.getTime() + 30 * 86400000);
+      var upcoming = state.bills.filter(function (b) {
+        if (b.paid || !b.dueDate) return false;
+        var bd = new Date(b.dueDate + "T00:00:00");
+        return bd >= new Date(tISO + "T00:00:00") && bd <= plus30;
+      }).sort(function (a, b) { return a.dueDate.localeCompare(b.dueDate); });
+
+      return "<div class='page-head'>" +
+        "<div><h1 class='page-title'>Calendar</h1><div class='page-sub'>Daily cash flow &amp; 30-day upcoming due dates</div></div>" +
+        "<div class='pill-group'>" +
+          "<button type='button' class='pill-btn " + (calState.view === "month" ? "active" : "") + "' data-cal-view='month'>Month View</button>" +
+          "<button type='button' class='pill-btn " + (calState.view === "upcoming" ? "active" : "") + "' data-cal-view='upcoming'>30-Day Upcoming</button>" +
+        "</div>" +
+      "</div>" +
+      (calState.view === "month" ? (
+        "<div class='grid-2'>" +
+          "<div class='card'>" +
+            "<div class='card-header'>" +
+              "<button type='button' class='icon-btn' id='calPrevBtn'>‹</button>" +
+              "<h2 class='card-title'>" + monthNames[m] + " " + y + "</h2>" +
+              "<button type='button' class='icon-btn' id='calNextBtn'>›</button>" +
+            "</div>" +
+            "<div class='cal-grid'>" +
+              ["Su","Mo","Tu","We","Th","Fr","Sa"].map(function (w) { return "<div class='cal-dow'>" + w + "</div>"; }).join("") +
+              cells +
+            "</div>" +
+            "<div style='display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;' class='xs muted'>" +
+              "<span><span class='cal-dot' style='background:var(--expense);display:inline-block;'></span> Expense</span>" +
+              "<span><span class='cal-dot' style='background:var(--income);display:inline-block;'></span> Income</span>" +
+              "<span><span class='cal-dot' style='background:var(--transfer);display:inline-block;'></span> Transfer</span>" +
+              "<span><span class='cal-dot' style='background:var(--primary);display:inline-block;'></span> Bill Due</span>" +
+            "</div>" +
+          "</div>" +
+          "<div class='card'>" +
+            "<div class='card-header'>" +
+              "<div><h2 class='card-title'>" + esc(calState.selectedDate) + "</h2><div class='xs " + (netDay >= 0 ? "text-income" : "text-expense") + "'>Net: " + (netDay >= 0 ? "+" : "") + money(netDay) + "</div></div>" +
+              "<button type='button' class='btn btn-primary btn-sm' id='calAddDayBtn'>+ Add</button>" +
+            "</div>" +
+            (selBills.length ? selBills.map(function (b) {
+              return "<div class='tx-row' style='cursor:default;'><div class='tx-icon expense'>🧾</div><div class='tx-body'><div class='tx-title'>" + esc(b.name) + " (Bill Due)</div><div class='tx-meta'>" + (b.paid ? "Paid" : "Unpaid") + "</div></div><div style='display:flex;gap:8px;align-items:center;'><span class='num semi'>" + moneyShort(b.amount) + "</span>" + (b.paid ? "<span class='badge badge-income'>Paid</span>" : "<button type='button' class='btn btn-soft btn-sm' data-pay-bill='" + esc(b.id) + "'>Mark Paid</button>") + "</div></div>";
+            }).join("") : "") +
+            (selTx.length ? selTx.map(renderTxRow).join("") : (!selBills.length ? "<div class='empty-state'>No transactions or bills on this date.</div>" : "")) +
+          "</div>" +
+        "</div>"
+      ) : (
+        "<div class='card'><div class='card-header'><h2 class='card-title'>Next 30 Days Due</h2><button type='button' class='btn btn-soft btn-sm' data-nav='wallets'>+ Add Bill</button></div>" +
+          (upcoming.length ? upcoming.map(function (b) {
+            return "<div class='tx-row' style='cursor:default;'><div class='tx-icon expense'>🧾</div><div class='tx-body'><div class='tx-title'>" + esc(b.name) + "</div><div class='tx-meta'>Due " + esc(b.dueDate) + (b.installment ? " • " + b.paidCount + "/" + b.totalCount : "") + "</div></div><div style='display:flex;gap:8px;align-items:center;'><span class='num semi'>" + money(b.amount) + "</span><button type='button' class='btn btn-primary btn-sm' data-pay-bill='" + esc(b.id) + "'>Mark Paid</button></div></div>";
+          }).join("") : "<div class='empty-state'>No unpaid bills due in the next 30 days.</div>") +
+        "</div>"
+      ));
+    }
+
+    function renderBudgets() {
+      var spendMap = spendingByCategory();
+      var totalBudgeted = state.categories.reduce(function (s, c) { return s + (Number(c.limit) || 0); }, 0);
+      var totalSpent = state.categories.reduce(function (s, c) { return s + (spendMap[c.id] || 0); }, 0);
+      var groups = ["all"];
+      state.categories.forEach(function (c) { if (c.group && groups.indexOf(c.group) === -1) groups.push(c.group); });
+
+      var enriched = state.categories.map(function (c) {
+        var spent = spendMap[c.id] || 0;
+        var limit = Number(c.limit) || 0;
+        var pct = limit > 0 ? (spent / limit) * 100 : 0;
+        var status = pct > 100 ? "over" : (pct >= 80 ? "near" : "healthy");
+        return { cat: c, spent: spent, limit: limit, pct: pct, status: status };
+      });
+      var filtered = enriched.filter(function (item) {
+        if (budgetFilter.status !== "all" && item.status !== budgetFilter.status) return false;
+        if (budgetFilter.group !== "all" && item.cat.group !== budgetFilter.group) return false;
+        return true;
+      });
+      filtered.sort(function (a, b) {
+        if (budgetFilter.sort === "pct") return b.pct - a.pct;
+        if (budgetFilter.sort === "spent") return b.spent - a.spent;
+        return a.cat.name.localeCompare(b.cat.name);
+      });
+
+      var expPay = Number(state.settings.expectedPaycheck) || 0;
+      var remainingPay = expPay - totalBudgeted;
+
+      return "<div class='page-head'>" +
+        "<div><h1 class='page-title'>Budgets</h1><div class='page-sub'>60+ category library, rollover toggles &amp; payday planner</div></div>" +
+        "<div style='display:flex;gap:8px;flex-wrap:wrap;'>" +
+          "<button type='button' class='btn btn-soft btn-sm' id='openLibBtn'>+ Browse 60+ Budgets</button>" +
+          "<button type='button' class='btn btn-primary btn-sm' id='addCatBtn'>+ Custom Category</button>" +
+        "</div>" +
+      "</div>" +
+
+      "<div class='grid-3'>" +
+        "<div class='card'><div class='stat-label'>Total Budgeted</div><div class='stat-val num'>" + moneyShort(totalBudgeted) + "</div><div class='xs muted'>" + state.categories.length + " active categories</div></div>" +
+        "<div class='card'><div class='stat-label'>Spent This Period</div><div class='stat-val num text-expense'>" + moneyShort(totalSpent) + "</div><div class='xs muted'>" + (totalBudgeted > 0 ? Math.round((totalSpent / totalBudgeted) * 100) : 0) + "% used</div></div>" +
+        "<div class='card'><div class='stat-label'>Payday Allocation</div><div style='display:flex;gap:6px;margin:6px 0;'><input id='paycheckInput' type='number' class='input' style='padding:6px 10px;' placeholder='Expected paycheck' value='" + (expPay || "") + "' /><button type='button' class='btn btn-soft btn-sm' id='savePaycheckBtn'>Save</button></div><div class='xs " + (remainingPay >= 0 ? "text-income" : "text-expense") + "'>Unallocated: " + moneyShort(remainingPay) + "</div></div>" +
+      "</div>" +
+
+      "<div class='card'>" +
+        "<div style='display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;'>" +
+          "<div class='pill-group'>" +
+            [["all","All"],["healthy","Healthy"],["near","Near Limit"],["over","Over Budget"]].map(function (p) {
+              return "<button type='button' class='pill-btn " + (budgetFilter.status === p[0] ? "active" : "") + "' data-bstat='" + p[0] + "'>" + p[1] + "</button>";
+            }).join("") +
+          "</div>" +
+          "<select id='budgetGroupSel' class='select' style='width:auto;min-width:150px;'>" + groups.map(function (g) { return "<option value='" + esc(g) + "' " + (budgetFilter.group === g ? "selected" : "") + ">" + (g === "all" ? "All Groups" : esc(g)) + "</option>"; }).join("") + "</select>" +
+          "<select id='budgetSortSel' class='select' style='width:auto;min-width:140px;'><option value='name' " + (budgetFilter.sort === "name" ? "selected" : "") + ">Sort: Name</option><option value='pct' " + (budgetFilter.sort === "pct" ? "selected" : "") + ">Sort: % Used</option><option value='spent' " + (budgetFilter.sort === "spent" ? "selected" : "") + ">Sort: Spent</option></select>" +
+        "</div>" +
+        (filtered.length ? filtered.map(function (item) {
+          var c = item.cat;
+          var pctClamp = Math.min(100, item.pct);
+          var barCls = item.status === "over" ? "over" : (item.status === "near" ? "warn" : "");
+          return "<div style='margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);'>" +
+            "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;'>" +
+              "<div style='display:flex;align-items:center;gap:8px;'>" +
+                "<span class='wallet-dot' style='background:" + esc(c.color || "#6ec49c") + ";'></span>" +
+                "<span style='font-size:18px;'>" + esc(c.icon || "📌") + "</span>" +
+                "<div><div class='semi'>" + esc(c.name) + " " + (c.cycle === "cutoff" ? "<span class='badge'>15-Day</span>" : "") + " " + (c.rollover ? "<span class='badge badge-primary'>Rollover</span>" : "") + "</div><div class='xs muted'>" + esc(c.group || "Other") + "</div></div>" +
+              "</div>" +
+              "<div style='display:flex;align-items:center;gap:8px;'><span class='small num'><b>" + moneyShort(item.spent) + "</b> / " + moneyShort(item.limit) + " <span class='muted'>(" + Math.round(item.pct) + "%)</span></span><button type='button' class='btn btn-outline btn-sm' data-edit-cat='" + esc(c.id) + "'>Edit</button></div>" +
+            "</div>" +
+            "<div class='progress-track'><div class='progress-fill " + barCls + "' style='width:" + pctClamp + "%;'></div></div>" +
+            (c.note ? "<div class='xs muted' style='margin-top:4px;'>" + esc(c.note) + "</div>" : "") +
+          "</div>";
+        }).join("") : "<div class='empty-state'><div style='margin-bottom:8px;'>No budget categories yet.</div><button type='button' class='btn btn-primary btn-sm' id='budgetEmptyLibBtn'>+ Browse 60+ Budgets</button></div>") +
+      "</div>";
+    }
+
+    function renderWallets() {
+      var cardsHtml = state.wallets.length ? state.wallets.map(function (w) {
+        var isDebt = w.type === "credit" || w.type === "bnpl";
+        var rateNum = Number(w.rate) || 0;
+        var footer = "";
+        if (!isDebt && rateNum > 0 && w.balance > 0) {
+          var netAnnual = w.balance * (rateNum / 100) * 0.80;
+          footer = "<div class='wallet-interest-box'><span>Est. Net Interest (after 20% tax)</span><span class='text-income semi num'>" + money(netAnnual / 12) + "/mo • " + moneyShort(netAnnual) + "/yr</span></div>";
+        }
+        return "<div class='wallet-card-wrap'>" + renderBankCard(w, false) + footer + "</div>";
+      }).join("") : "<div class='card empty-state' style='grid-column:1/-1;'><div style='margin-bottom:8px;'>No wallets added yet. Choose from 2026 Philippine banks, e-wallets, and BNPL presets.</div><button type='button' class='btn btn-primary btn-sm' id='walletEmptyAddBtn'>+ Add Wallet</button></div>";
+
+      return "<div class='page-head'>" +
+        "<div><h1 class='page-title'>Bills &amp; Wallets</h1><div class='page-sub'>Signature virtual cards, interest estimator &amp; hulugan bills</div></div>" +
+        "<div style='display:flex;gap:8px;flex-wrap:wrap;'>" +
+          "<button type='button' class='btn btn-soft btn-sm' id='addBillBtn'>+ Add Bill</button>" +
+          "<button type='button' class='btn btn-primary btn-sm' id='addWalletBtn'>+ Add Wallet</button>" +
+        "</div>" +
+      "</div>" +
+      "<div class='grid-cards' style='margin-bottom:20px;'>" + cardsHtml + "</div>" +
+      "<div class='card'><div class='card-header'><h2 class='card-title'>Recurring Bills &amp; Hulugan</h2></div>" +
+        (state.bills.length ? state.bills.map(function (b) {
+          return "<div class='tx-row' style='cursor:default;'>" +
+            "<div class='tx-icon " + (b.paid ? "income" : "expense") + "'>🧾</div>" +
+            "<div class='tx-body'><div class='tx-title'>" + esc(b.name) + "</div><div class='tx-meta'>Due " + esc(b.dueDate) + (b.installment ? " • Hulugan " + b.paidCount + "/" + b.totalCount : "") + "</div></div>" +
+            "<div style='display:flex;gap:6px;align-items:center;flex-wrap:wrap;'><span class='num semi'>" + money(b.amount) + "</span>" +
+              (b.paid ? "<span class='badge badge-income'>Paid</span>" : "<button type='button' class='btn btn-primary btn-sm' data-pay-bill='" + esc(b.id) + "'>Mark Paid</button>") +
+              "<button type='button' class='btn btn-danger btn-sm' data-del-bill='" + esc(b.id) + "'>✕</button>" +
+            "</div>" +
+          "</div>";
+        }).join("") : "<div class='empty-state'><div style='margin-bottom:8px;'>No bills or hulugan installments yet.</div><button type='button' class='btn btn-soft btn-sm' id='billEmptyAddBtn'>+ Add Bill</button></div>") +
+      "</div>";
+    }
+
+    function renderGoals() {
+      return "<div class='page-head'>" +
+        "<div><h1 class='page-title'>Goals (Ipon)</h1><div class='page-sub'>Lock earmarks to protect them from Safe to Spend</div></div>" +
+        "<button type='button' class='btn btn-primary btn-sm' id='addGoalBtn'>+ Add Goal</button>" +
+      "</div>" +
+      "<div class='grid-cards'>" +
+        (state.goals.length ? state.goals.map(function (g) {
+          var pct = g.target > 0 ? Math.min(100, (g.saved / g.target) * 100) : 0;
+          return "<div class='card'>" +
+            "<div class='card-header'><div><h2 class='card-title'>" + esc(g.name) + "</h2><div class='xs muted'>Target: " + esc(g.targetDate || "Flexible") + "</div></div>" +
+              "<button type='button' class='btn btn-sm " + (g.locked ? "btn-soft" : "btn-outline") + "' data-toggle-lock='" + esc(g.id) + "'>" + (g.locked ? "🔒 Locked" : "🔓 Open") + "</button>" +
+            "</div>" +
+            "<div class='bold num' style='font-size:20px;margin-bottom:6px;'>" + money(g.saved) + " <span class='xs muted'>/ " + moneyShort(g.target) + "</span></div>" +
+            "<div class='progress-track' style='margin-bottom:12px;'><div class='progress-fill' style='width:" + pct + "%;'></div></div>" +
+            "<div style='display:flex;gap:8px;justify-content:flex-end;'>" +
+              "<button type='button' class='btn btn-danger btn-sm' data-del-goal='" + esc(g.id) + "'>Delete</button>" +
+              "<button type='button' class='btn btn-primary btn-sm' data-topup-goal='" + esc(g.id) + "'>+ Top Up</button>" +
+            "</div>" +
+          "</div>";
+        }).join("") : "<div class='card empty-state' style='grid-column:1/-1;'><div style='margin-bottom:8px;'>No savings goals yet. Create your first Ipon target.</div><button type='button' class='btn btn-primary btn-sm' id='goalEmptyAddBtn'>+ Add Goal</button></div>") +
+      "</div>";
+    }
+
+    function renderMaya() {
+      var list = state.mayaPayments.slice();
+      if (mayaFilter === "unreconciled") list = list.filter(function (p) { return !p.reconciled; });
+      if (mayaFilter === "mismatched") list = list.filter(function (p) { return Math.abs((Number(p.expected) || 0) - (Number(p.actual) || 0)) > 0.01; });
+      if (mayaFilter === "reconciled") list = list.filter(function (p) { return p.reconciled; });
+      var totExp = state.mayaPayments.reduce(function (s, p) { return s + (Number(p.expected) || 0); }, 0);
+      var totAct = state.mayaPayments.reduce(function (s, p) { return s + (Number(p.actual) || 0); }, 0);
+      var variance = totAct - totExp;
+
+      return "<div class='page-head'>" +
+        "<div><h1 class='page-title'>Maya Mini Payments</h1><div class='page-sub'>Reconciliation hub &amp; statement check</div></div>" +
+        "<button type='button' class='btn btn-primary btn-sm' id='addMayaBtn'>+ Add Entry</button>" +
+      "</div>" +
+      "<div class='grid-3'>" +
+        "<div class='card'><div class='stat-label'>Total Expected</div><div class='stat-val num'>" + money(totExp) + "</div></div>" +
+        "<div class='card'><div class='stat-label'>Actual Paid</div><div class='stat-val num text-income'>" + money(totAct) + "</div></div>" +
+        "<div class='card'><div class='stat-label'>Variance</div><div class='stat-val num " + (Math.abs(variance) < 0.01 ? "text-income" : "text-expense") + "'>" + (variance >= 0 ? "+" : "") + money(variance) + "</div></div>" +
+      "</div>" +
+      "<div class='card'>" +
+        "<div class='pill-group' style='margin-bottom:14px;'>" +
+          [["all","All"],["unreconciled","Unreconciled"],["mismatched","Mismatched"],["reconciled","Reconciled"]].map(function (f) {
+            return "<button type='button' class='pill-btn " + (mayaFilter === f[0] ? "active" : "") + "' data-mfilt='" + f[0] + "'>" + f[1] + "</button>";
+          }).join("") +
+        "</div>" +
+        (list.length ? list.map(function (p) {
+          var v = (Number(p.actual) || 0) - (Number(p.expected) || 0);
+          return "<div class='tx-row' style='cursor:default;'>" +
+            "<div class='tx-icon " + (p.reconciled ? "income" : "expense") + "'>💚</div>" +
+            "<div class='tx-body'><div class='tx-title'>" + esc(p.label) + "</div><div class='tx-meta'>" + esc(p.date) + " • Exp " + money(p.expected) + " • Act " + money(p.actual) + " • Var " + (v >= 0 ? "+" : "") + money(v) + "</div></div>" +
+            "<div style='display:flex;gap:6px;align-items:center;'>" +
+              (p.reconciled ? "<span class='badge badge-income'>Reconciled</span>" : "<button type='button' class='btn btn-primary btn-sm' data-rec-maya='" + esc(p.id) + "'>Match &amp; Reconcile</button>") +
+              "<button type='button' class='btn btn-danger btn-sm' data-del-maya='" + esc(p.id) + "'>✕</button>" +
+            "</div>" +
+          "</div>";
+        }).join("") : "<div class='empty-state'>No Maya Mini entries yet.</div>") +
+      "</div>";
+    }
+
+    function renderSettings() {
+      return "<div class='page-head'><div><h1 class='page-title'>Settings</h1><div class='page-sub'>Themes, optional modules, privacy &amp; offline backup</div></div></div>" +
+      "<div class='card'>" +
+        "<div class='card-header'><h2 class='card-title'>Appearance &amp; Theme</h2><button type='button' class='btn btn-soft btn-sm' id='settingsModeBtn'>Mode: " + (state.settings.mode === "dark" ? "Dark" : "Light") + "</button></div>" +
+        "<div class='swatch-grid'>" +
+          THEMES.map(function (th) {
+            return "<button type='button' class='swatch-btn " + (state.settings.theme === th.id ? "active" : "") + "' data-set-theme='" + th.id + "'><div class='swatch-bar' style='background:" + th.bar + ";'></div><span>" + esc(th.name) + "</span></button>";
+          }).join("") +
+        "</div>" +
+      "</div>" +
+      "<div class='grid-2'>" +
+        "<div class='card'>" +
+          "<h2 class='card-title' style='margin-bottom:10px;'>Optional Modules</h2>" +
+          "<label style='display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:600;'>" +
+            "<input type='checkbox' id='mayaToggleChk' " + (state.settings.enableMaya ? "checked" : "") + " />" +
+            "<span>Enable Maya Mini Payments Tracker</span>" +
+          "</label>" +
+          "<p class='xs muted' style='margin:8px 0 0;'>Keep Pitaka minimal when turned off. Saved entries stay safe if you toggle it back on.</p>" +
+        "</div>" +
+        "<div class='card'>" +
+          "<h2 class='card-title' style='margin-bottom:10px;'>Currency &amp; Security</h2>" +
+          "<div class='field'><label>Currency</label><select id='currencySel' class='select'>" +
+            Object.keys(CURRENCY_SYMBOLS).map(function (k) { return "<option value='" + k + "' " + (state.settings.currency === k ? "selected" : "") + ">" + k + " (" + CURRENCY_SYMBOLS[k] + ")</option>"; }).join("") +
+          "</select></div>" +
+          "<div style='display:flex;gap:8px;align-items:center;'><input id='setPinInput' type='password' inputmode='numeric' maxlength='4' class='input' placeholder='4-digit PIN (blank = off)' value='" + esc(state.settings.pin || "") + "' /><button type='button' class='btn btn-soft btn-sm' id='savePinBtn'>Save PIN</button></div>" +
+        "</div>" +
+      "</div>" +
+      "<div class='card'>" +
+        "<h2 class='card-title' style='margin-bottom:6px;'>Offline Backup &amp; Danger Zone</h2>" +
+        "<p class='xs muted' style='margin:0 0 12px;'>All Pitaka data lives locally in your browser. Export backups regularly before clearing site data or switching phones.</p>" +
+        "<div style='display:flex;gap:8px;flex-wrap:wrap;'>" +
+          "<button type='button' class='btn btn-outline btn-sm' id='expJsonBtn'>Export JSON Backup</button>" +
+          "<label class='btn btn-outline btn-sm' style='cursor:pointer;'>Import JSON Backup<input type='file' id='impJsonInput' accept='.json' style='display:none;' /></label>" +
+          "<button type='button' class='btn btn-outline btn-sm' id='expCsvBtn'>Export CSV</button>" +
+          "<button type='button' class='btn btn-danger btn-sm' id='clearAllDataBtn'>Clear All Data</button>" +
+        "</div>" +
+      "</div>";
+    }
+
+    // ============ MODALS ============
+    function openTxModal(existing, preDate) {
+      var tx = existing || { type: "expense", title: "", amount: "", date: preDate || todayISO(), walletId: state.wallets[0] ? state.wallets[0].id : "", toWalletId: "", categoryId: state.categories[0] ? state.categories[0].id : "", splits: [] };
+      var wOpts = state.wallets.map(function (w) { return "<option value='" + esc(w.id) + "' " + (tx.walletId === w.id ? "selected" : "") + ">" + esc(w.name) + "</option>"; }).join("");
+      var toOpts = state.wallets.map(function (w) { return "<option value='" + esc(w.id) + "' " + (tx.toWalletId === w.id ? "selected" : "") + ">" + esc(w.name) + "</option>"; }).join("");
+      var cOpts = "<option value=''>Uncategorized</option>" + state.categories.map(function (c) { return "<option value='" + esc(c.id) + "' " + (tx.categoryId === c.id ? "selected" : "") + ">" + esc(c.icon + " " + c.name) + "</option>"; }).join("");
+
+      openModal(
+        "<div class='modal-head'><h3 class='modal-title'>" + (existing ? "Edit Transaction" : "Add Transaction") + "</h3><button type='button' class='icon-btn' id='mClose'>✕</button></div>" +
+        "<div class='pill-group' style='margin-bottom:12px;'>" +
+          ["expense","income","transfer"].map(function (tp) {
+            return "<button type='button' class='pill-btn " + (tx.type === tp ? "active" : "") + "' data-txtype='" + tp + "'>" + tp.charAt(0).toUpperCase() + tp.slice(1) + "</button>";
+          }).join("") +
+        "</div>" +
+        "<input type='hidden' id='txTypeHidden' value='" + esc(tx.type) + "' />" +
+        "<div class='grid-2'>" +
+          "<div class='field'><label>Amount (" + sym() + ")</label><input id='txAmt' type='number' step='0.01' class='input' value='" + esc(tx.amount) + "' placeholder='0.00' /></div>" +
+          "<div class='field'><label>Date</label><input id='txDate' type='date' class='input' value='" + esc(tx.date) + "' /></div>" +
+        "</div>" +
+        "<div class='field'><label>Title / Merchant</label><input id='txTitle' class='input' value='" + esc(tx.title) + "' placeholder='e.g., Groceries, Salary' /></div>" +
+        "<div class='grid-2'>" +
+          "<div class='field'><label>Wallet</label><select id='txWallet' class='select'>" + (wOpts || "<option value=''>No wallets yet</option>") + "</select></div>" +
+          "<div class='field' id='txCatWrap' style='display:" + (tx.type === "transfer" ? "none" : "block") + ";'><label>Category</label><select id='txCat' class='select'>" + cOpts + "</select></div>" +
+          "<div class='field' id='txToWrap' style='display:" + (tx.type === "transfer" ? "block" : "none") + ";'><label>To Wallet</label><select id='txToWallet' class='select'>" + (toOpts || "<option value=''>No wallets yet</option>") + "</select></div>" +
+        "</div>" +
+        "<div class='field' id='splitBox' style='display:" + (tx.type === "expense" ? "block" : "none") + ";'>" +
+          "<label><input type='checkbox' id='splitChk' " + (tx.splits && tx.splits.length ? "checked" : "") + " /> Split Receipt across categories</label>" +
+          "<div id='splitRows' style='margin-top:8px;display:" + (tx.splits && tx.splits.length ? "block" : "none") + ";'></div>" +
+        "</div>" +
+        "<div class='modal-footer'>" +
+          (existing ? "<button type='button' class='btn btn-danger' id='txDelBtn'>Delete</button>" : "") +
+          "<button type='button' class='btn btn-outline' id='mCancel'>Cancel</button>" +
+          "<button type='button' class='btn btn-primary' id='txSaveBtn'>Save</button>" +
+        "</div>"
+      );
+
+      document.getElementById("mClose").onclick = closeModal;
+      document.getElementById("mCancel").onclick = closeModal;
+
+      document.querySelectorAll("[data-txtype]").forEach(function (btn) {
+        btn.onclick = function () {
+          var tp = btn.getAttribute("data-txtype");
+          document.getElementById("txTypeHidden").value = tp;
+          document.querySelectorAll("[data-txtype]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          document.getElementById("txCatWrap").style.display = tp === "transfer" ? "none" : "block";
+          document.getElementById("txToWrap").style.display = tp === "transfer" ? "block" : "none";
+          document.getElementById("splitBox").style.display = tp === "expense" ? "block" : "none";
+        };
+      });
+
+      var splitChk = document.getElementById("splitChk");
+      var splitRows = document.getElementById("splitRows");
+      function drawSplitInputs(list) {
+        splitRows.innerHTML = list.map(function (sp, idx) {
+          return "<div style='display:flex;gap:6px;margin-bottom:6px;'><select class='select sp-cat' data-idx='" + idx + "'>" + cOpts + "</select><input type='number' step='0.01' class='input sp-amt' placeholder='0.00' value='" + esc(sp.amount || "") + "' style='max-width:120px;' /></div>";
+        }).join("") + "<button type='button' class='btn btn-soft btn-sm' id='addSplitLineBtn'>+ Add Split Line</button>";
+        document.getElementById("addSplitLineBtn").onclick = function () {
+          var cur = collectSplits();
+          cur.push({ categoryId: "", amount: "" });
+          drawSplitInputs(cur);
+        };
+      }
+      function collectSplits() {
+        var rows = [];
+        var cats = splitRows.querySelectorAll(".sp-cat");
+        var amts = splitRows.querySelectorAll(".sp-amt");
+        for (var i = 0; i < cats.length; i++) {
+          rows.push({ categoryId: cats[i].value, amount: Number(amts[i].value) || 0 });
+        }
+        return rows;
+      }
+      splitChk.onchange = function () {
+        splitRows.style.display = splitChk.checked ? "block" : "none";
+        if (splitChk.checked && !splitRows.innerHTML) drawSplitInputs([{ categoryId: "", amount: "" }, { categoryId: "", amount: "" }]);
+      };
+      if (tx.splits && tx.splits.length) drawSplitInputs(tx.splits);
+
+      if (existing) {
+        document.getElementById("txDelBtn").onclick = function () {
+          state.transactions = state.transactions.filter(function (x) { return x.id !== existing.id; });
+          saveState(); closeModal(); render(); showToast("Transaction deleted");
+        };
+      }
+
+      document.getElementById("txSaveBtn").onclick = function () {
+        var tp = document.getElementById("txTypeHidden").value;
+        var amt = Number(document.getElementById("txAmt").value) || 0;
+        if (amt <= 0) { showToast("Enter an amount greater than 0"); return; }
+        var splits = [];
+        if (tp === "expense" && splitChk.checked) {
+          splits = collectSplits().filter(function (s) { return s.amount > 0; });
+          var sum = splits.reduce(function (a, b) { return a + b.amount; }, 0);
+          if (Math.abs(sum - amt) > 0.01) { showToast("Splits (" + money(sum) + ") must match total (" + money(amt) + ")"); return; }
+        }
+        var rec = {
+          id: existing ? existing.id : uid("tx"),
+          type: tp,
+          amount: amt,
+          date: document.getElementById("txDate").value || todayISO(),
+          title: document.getElementById("txTitle").value.trim(),
+          walletId: document.getElementById("txWallet").value,
+          toWalletId: document.getElementById("txToWallet").value,
+          categoryId: document.getElementById("txCat").value,
+          splits: splits
+        };
+        if (existing) {
+          var idx = state.transactions.findIndex(function (x) { return x.id === existing.id; });
+          if (idx !== -1) state.transactions[idx] = rec;
+        } else {
+          state.transactions.push(rec);
+          var w = getWalletById(rec.walletId);
+          if (w) {
+            if (tp === "income") w.balance = (Number(w.balance) || 0) + amt;
+            if (tp === "expense") w.balance = (Number(w.balance) || 0) + ((w.type === "credit" || w.type === "bnpl") ? amt : -amt);
+            if (tp === "transfer") {
+              w.balance = (Number(w.balance) || 0) - amt;
+              var tw = getWalletById(rec.toWalletId);
+              if (tw) tw.balance = (Number(tw.balance) || 0) + amt;
+            }
+          }
+        }
+        saveState(); closeModal(); render(); showToast(existing ? "Transaction updated" : "Transaction added");
+      };
+    }
+
+    function openWalletModal(existing) {
+      var w = existing ? Object.assign({}, existing) : { name: "Maya Bank", group: "Digital Banks", type: "bank", balance: 0, rate: 3.5, last4: "1234", tag: "VISA", grad: WALLET_PRESETS[0].grad, dot: WALLET_PRESETS[0].dot };
+      var presetSearch = "";
+
+      function drawPresetGrid() {
+        var q = presetSearch.toLowerCase();
+        var filtered = WALLET_PRESETS.filter(function (p) { return !q || p.name.toLowerCase().indexOf(q) !== -1 || p.group.toLowerCase().indexOf(q) !== -1; });
+        document.getElementById("wPresetGrid").innerHTML = filtered.map(function (p) {
+          return "<button type='button' class='preset-tile " + (w.name === p.name ? "selected" : "") + "' style='background:" + p.grad + ";' data-pick-preset='" + esc(p.name) + "'>" +
+            "<span>" + esc(p.name) + "</span><span style='font-size:10px;opacity:.8;'>" + esc(p.group) + (p.rate > 0 ? " • " + p.rate + "%" : "") + "</span>" +
+          "</button>";
+        }).join("");
+        document.querySelectorAll("[data-pick-preset]").forEach(function (btn) {
+          btn.onclick = function () {
+            var nm = btn.getAttribute("data-pick-preset");
+            var found = WALLET_PRESETS.find(function (x) { return x.name === nm; });
+            if (found) {
+              w.name = found.name; w.group = found.group; w.type = found.type; w.rate = found.rate; w.tag = found.tag; w.grad = found.grad; w.dot = found.dot;
+              document.getElementById("wName").value = w.name;
+              document.getElementById("wType").value = w.type;
+              document.getElementById("wRate").value = w.rate;
+              updatePreview();
+              drawPresetGrid();
+            }
+          };
+        });
+      }
+
+      function updatePreview() {
+        w.name = document.getElementById("wName").value;
+        w.type = document.getElementById("wType").value;
+        w.balance = Number(document.getElementById("wBal").value) || 0;
+        w.rate = Number(document.getElementById("wRate").value) || 0;
+        w.last4 = document.getElementById("wLast4").value || "••••";
+        document.getElementById("wLivePreview").innerHTML = renderBankCard(w, true);
+        var isDebt = w.type === "credit" || w.type === "bnpl";
+        var box = document.getElementById("wIntEst");
+        if (!isDebt && w.rate > 0 && w.balance > 0) {
+          var netAnnual = w.balance * (w.rate / 100) * 0.80;
+          box.textContent = "Est. Net Interest (after 20% tax): " + money(netAnnual / 12) + "/mo • " + moneyShort(netAnnual) + "/yr";
+        } else { box.textContent = ""; }
+      }
+
+      openModal(
+        "<div class='modal-head'><h3 class='modal-title'>" + (existing ? "Edit Wallet" : "Smart Wallet Creator") + "</h3><button type='button' class='icon-btn' id='mClose'>✕</button></div>" +
+        "<div id='wLivePreview' style='margin-bottom:8px;'></div>" +
+        "<div id='wIntEst' class='xs text-income semi' style='margin-bottom:10px;min-height:14px;'></div>" +
+        "<div class='field'><input id='wPresetSearch' class='input' placeholder='Search PH banks, e-wallets, SPayLater, TikTok PayLater...' /></div>" +
+        "<div id='wPresetGrid' class='preset-grid' style='margin-bottom:12px;'></div>" +
+        "<div class='grid-2'>" +
+          "<div class='field'><label>Card / Wallet Name</label><input id='wName' class='input' value='" + esc(w.name) + "' /></div>" +
+          "<div class='field'><label>Type</label><select id='wType' class='select'><option value='bank' " + (w.type === "bank" ? "selected" : "") + ">Bank / Savings</option><option value='ewallet' " + (w.type === "ewallet" ? "selected" : "") + ">E-Wallet</option><option value='cash' " + (w.type === "cash" ? "selected" : "") + ">Cash</option><option value='credit' " + (w.type === "credit" ? "selected" : "") + ">Credit Card</option><option value='bnpl' " + (w.type === "bnpl" ? "selected" : "") + ">BNPL / PayLater</option></select></div>" +
+        "</div>" +
+        "<div class='grid-3'>" +
+          "<div class='field'><label>Balance / Owed</label><input id='wBal' type='number' step='0.01' class='input' value='" + esc(w.balance) + "' /></div>" +
+          "<div class='field'><label>Interest % p.a.</label><input id='wRate' type='number' step='0.01' class='input' value='" + esc(w.rate) + "' /></div>" +
+          "<div class='field'><label>Last 4 Digits</label><input id='wLast4' maxlength='4' class='input' value='" + esc(w.last4) + "' /></div>" +
+        "</div>" +
+        "<div class='modal-footer'>" +
+          (existing ? "<button type='button' class='btn btn-danger' id='wDelBtn'>Delete</button>" : "") +
+          "<button type='button' class='btn btn-outline' id='mCancel'>Cancel</button>" +
+          "<button type='button' class='btn btn-primary' id='wSaveBtn'>Save Wallet</button>" +
+        "</div>"
+      );
+
+      document.getElementById("mClose").onclick = closeModal;
+      document.getElementById("mCancel").onclick = closeModal;
+      document.getElementById("wPresetSearch").oninput = function (e) { presetSearch = e.target.value; drawPresetGrid(); };
+      ["wName","wType","wBal","wRate","wLast4"].forEach(function (id) { document.getElementById(id).oninput = updatePreview; });
+      drawPresetGrid();
+      updatePreview();
+
+      if (existing) {
+        document.getElementById("wDelBtn").onclick = function () {
+          state.wallets = state.wallets.filter(function (x) { return x.id !== existing.id; });
+          saveState(); closeModal(); render(); showToast("Wallet removed");
+        };
+      }
+      document.getElementById("wSaveBtn").onclick = function () {
+        w.id = existing ? existing.id : uid("wal");
+        if (!w.name.trim()) { showToast("Enter a wallet name"); return; }
+        if (existing) {
+          var idx = state.wallets.findIndex(function (x) { return x.id === existing.id; });
+          if (idx !== -1) state.wallets[idx] = w;
+        } else { state.wallets.push(w); }
+        saveState(); closeModal(); render(); showToast("Wallet saved");
+      };
+    }
+
+    function openBudgetLibraryModal() {
+      var selected = {};
+      var q = "";
+      var grp = "all";
+      var groups = ["all"];
+      BUDGET_LIBRARY.forEach(function (x) { if (groups.indexOf(x.group) === -1) groups.push(x.group); });
+
+      function draw() {
+        var list = BUDGET_LIBRARY.filter(function (x) {
+          if (grp !== "all" && x.group !== grp) return false;
+          if (q && x.name.toLowerCase().indexOf(q) === -1 && x.group.toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+        document.getElementById("libGrid").innerHTML = list.map(function (x) {
+          return "<button type='button' class='lib-item " + (selected[x.name] ? "selected" : "") + "' data-lib-pick='" + esc(x.name) + "'>" +
+            "<span>" + x.icon + "</span><span style='flex:1;'>" + esc(x.name) + "<br><span class='xs muted'>" + moneyShort(x.limit) + "</span></span>" +
+          "</button>";
+        }).join("");
+        document.querySelectorAll("[data-lib-pick]").forEach(function (btn) {
+          btn.onclick = function () {
+            var nm = btn.getAttribute("data-lib-pick");
+            selected[nm] = !selected[nm];
+            draw();
+            var cnt = Object.keys(selected).filter(function (k) { return selected[k]; }).length;
+            document.getElementById("libAddBtn").textContent = "Add Selected (" + cnt + ")";
+          };
+        });
+      }
+
+      openModal(
+        "<div class='modal-head'><h3 class='modal-title'>60+ Budget Category Library</h3><button type='button' class='icon-btn' id='mClose'>✕</button></div>" +
+        "<div style='display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;'>" +
+          "<input id='libSearch' class='input' style='flex:1;min-width:150px;' placeholder='Search categories...' />" +
+          "<select id='libGrp' class='select' style='width:auto;'>" + groups.map(function (g) { return "<option value='" + esc(g) + "'>" + (g === "all" ? "All 12 Groups" : esc(g)) + "</option>"; }).join("") + "</select>" +
+        "</div>" +
+        "<div id='libGrid' class='lib-grid'></div>" +
+        "<div class='modal-footer'><button type='button' class='btn btn-outline' id='mCancel'>Cancel</button><button type='button' class='btn btn-primary' id='libAddBtn'>Add Selected (0)</button></div>"
+      );
+
+      document.getElementById("mClose").onclick = closeModal;
+      document.getElementById("mCancel").onclick = closeModal;
+      document.getElementById("libSearch").oninput = function (e) { q = e.target.value.toLowerCase(); draw(); };
+      document.getElementById("libGrp").onchange = function (e) { grp = e.target.value; draw(); };
+      document.getElementById("libAddBtn").onclick = function () {
+        var added = 0;
+        Object.keys(selected).forEach(function (nm) {
+          if (!selected[nm]) return;
+          if (state.categories.some(function (c) { return c.name === nm; })) return;
+          var p = BUDGET_LIBRARY.find(function (x) { return x.name === nm; });
+          if (p) {
+            state.categories.push({ id: uid("cat"), name: p.name, group: p.group, icon: p.icon, color: p.color, limit: p.limit, cycle: "monthly", rollover: false, note: "" });
+            added++;
+          }
+        });
+        saveState(); closeModal(); render(); showToast("Added " + added + " budget categories");
+      };
+      draw();
+    }
+
+    function openCatModal(existing) {
+      var c = existing ? Object.assign({}, existing) : { name: "", group: "Food & Dining", icon: "🛒", color: COLOR_CHOICES[0], limit: 2000, cycle: "monthly", rollover: false, note: "" };
+      openModal(
+        "<div class='modal-head'><h3 class='modal-title'>" + (existing ? "Edit Budget Category" : "New Budget Category") + "</h3><button type='button' class='icon-btn' id='mClose'>✕</button></div>" +
+        "<div class='grid-2'>" +
+          "<div class='field'><label>Name</label><input id='cName' class='input' value='" + esc(c.name) + "' placeholder='e.g., Groceries' /></div>" +
+          "<div class='field'><label>Emoji Icon</label><input id='cIcon' class='input' value='" + esc(c.icon) + "' /></div>" +
+        "</div>" +
+        "<div class='grid-2'>" +
+          "<div class='field'><label>Limit (" + sym() + ")</label><input id='cLimit' type='number' class='input' value='" + esc(c.limit) + "' /></div>" +
+          "<div class='field'><label>Cycle</label><select id='cCycle' class='select'><option value='monthly' " + (c.cycle === "monthly" ? "selected" : "") + ">Monthly</option><option value='cutoff' " + (c.cycle === "cutoff" ? "selected" : "") + ">15-Day Cutoff</option></select></div>" +
+        "</div>" +
+        "<div class='field'><label>Group</label><input id='cGroup' class='input' value='" + esc(c.group) + "' /></div>" +
+        "<div class='field'><label>Accent Color</label><div style='display:flex;gap:6px;flex-wrap:wrap;'>" + COLOR_CHOICES.map(function (col) {
+          return "<button type='button' data-pick-col='" + col + "' style='width:24px;height:24px;border-radius:50%;background:" + col + ";border:2px solid " + (c.color === col ? "#fff" : "transparent") + ";'></button>";
+        }).join("") + "</div></div>" +
+        "<div class='field'><label><input type='checkbox' id='cRoll' " + (c.rollover ? "checked" : "") + " /> Rollover unused budget to next period</label></div>" +
+        "<div class='field'><label>Notes</label><input id='cNote' class='input' value='" + esc(c.note || "") + "' placeholder='Optional note' /></div>" +
+        "<div class='modal-footer'>" +
+          (existing ? "<button type='button' class='btn btn-danger' id='cDelBtn'>Delete</button>" : "") +
+          "<button type='button' class='btn btn-outline' id='mCancel'>Cancel</button>" +
+          "<button type='button' class='btn btn-primary' id='cSaveBtn'>Save</button>" +
+        "</div>"
+      );
+      document.getElementById("mClose").onclick = closeModal;
+      document.getElementById("mCancel").onclick = closeModal;
+      document.querySelectorAll("[data-pick-col]").forEach(function (b) {
+        b.onclick = function () {
+          c.color = b.getAttribute("data-pick-col");
+          document.querySelectorAll("[data-pick-col]").forEach(function (x) { x.style.borderColor = x === b ? "#fff" : "transparent"; });
+        };
+      });
+      if (existing) {
+        document.getElementById("cDelBtn").onclick = function () {
+          state.categories = state.categories.filter(function (x) { return x.id !== existing.id; });
+          saveState(); closeModal(); render(); showToast("Category deleted");
+        };
+      }
+      document.getElementById("cSaveBtn").onclick = function () {
+        c.id = existing ? existing.id : uid("cat");
+        c.name = document.getElementById("cName").value.trim();
+        if (!c.name) { showToast("Enter a category name"); return; }
+        c.icon = document.getElementById("cIcon").value.trim() || "📌";
+        c.limit = Number(document.getElementById("cLimit").value) || 0;
+        c.cycle = document.getElementById("cCycle").value;
+        c.group = document.getElementById("cGroup").value.trim() || "Other";
+        c.rollover = document.getElementById("cRoll").checked;
+        c.note = document.getElementById("cNote").value.trim();
+        if (existing) {
+          var idx = state.categories.findIndex(function (x) { return x.id === existing.id; });
+          if (idx !== -1) state.categories[idx] = c;
+        } else { state.categories.push(c); }
+        saveState(); closeModal(); render(); showToast("Budget category saved");
+      };
+    }
+
+    function openBillModal() {
+      openModal(
+        "<div class='modal-head'><h3 class='modal-title'>Add Bill / Hulugan</h3><button type='button' class='icon-btn' id='mClose'>✕</button></div>" +
+        "<div class='field'><label>Bill Name</label><input id='bName' class='input' placeholder='e.g., Internet, SPayLater' /></div>" +
+        "<div class='grid-2'>" +
+          "<div class='field'><label>Amount (" + sym() + ")</label><input id='bAmt' type='number' step='0.01' class='input' placeholder='0.00' /></div>" +
+          "<div class='field'><label>Due Date</label><input id='bDate' type='date' class='input' value='" + todayISO() + "' /></div>" +
+        "</div>" +
+        "<div class='field'><label><input type='checkbox' id='bInst' /> Hulugan / Installment</label></div>" +
+        "<div class='grid-2' id='bInstRow' style='display:none;'>" +
+          "<div class='field'><label>Paid Count</label><input id='bPaidC' type='number' class='input' value='0' /></div>" +
+          "<div class='field'><label>Total Count</label><input id='bTotC' type='number' class='input' value='6' /></div>" +
+        "</div>" +
+        "<div class='modal-footer'><button type='button' class='btn btn-outline' id='mCancel'>Cancel</button><button type='button' class='btn btn-primary' id='bSaveBtn'>Save Bill</button></div>"
+      );
+      document.getElementById("mClose").onclick = closeModal;
+      document.getElementById("mCancel").onclick = closeModal;
+      document.getElementById("bInst").onchange = function (e) { document.getElementById("bInstRow").style.display = e.target.checked ? "grid" : "none"; };
+      document.getElementById("bSaveBtn").onclick = function () {
+        var name = document.getElementById("bName").value.trim();
+        var amt = Number(document.getElementById("bAmt").value) || 0;
+        if (!name || amt <= 0) { showToast("Enter bill name and amount"); return; }
+        state.bills.push({
+          id: uid("bill"), name: name, amount: amt, dueDate: document.getElementById("bDate").value || todayISO(),
+          paid: false, installment: document.getElementById("bInst").checked,
+          paidCount: Number(document.getElementById("bPaidC").value) || 0,
+          totalCount: Number(document.getElementById("bTotC").value) || 1
+        });
+        saveState(); closeModal(); render(); showToast("Bill added");
+      };
+    }
+
+    function openGoalModal() {
+      openModal(
+        "<div class='modal-head'><h3 class='modal-title'>Add Ipon Goal</h3><button type='button' class='icon-btn' id='mClose'>✕</button></div>" +
+        "<div class='field'><label>Goal Name</label><input id='gName' class='input' placeholder='e.g., Emergency Fund, Japan Trip' /></div>" +
+        "<div class='grid-2'>" +
+          "<div class='field'><label>Target (" + sym() + ")</label><input id='gTarget' type='number' class='input' placeholder='50000' /></div>" +
+          "<div class='field'><label>Target Date</label><input id='gDate' type='date' class='input' /></div>" +
+        "</div>" +
+        "<div class='field'><label><input type='checkbox' id='gLock' checked /> Lock earmark (subtract from Safe to Spend)</label></div>" +
+        "<div class='modal-footer'><button type='button' class='btn btn-outline' id='mCancel'>Cancel</button><button type='button' class='btn btn-primary' id='gSaveBtn'>Create Goal</button></div>"
+      );
+      document.getElementById("mClose").onclick = closeModal;
+      document.getElementById("mCancel").onclick = closeModal;
+      document.getElementById("gSaveBtn").onclick = function () {
+        var name = document.getElementById("gName").value.trim();
+        var target = Number(document.getElementById("gTarget").value) || 0;
+        if (!name || target <= 0) { showToast("Enter goal name and target"); return; }
+        state.goals.push({ id: uid("goal"), name: name, target: target, saved: 0, targetDate: document.getElementById("gDate").value, locked: document.getElementById("gLock").checked });
+        saveState(); closeModal(); render(); showToast("Ipon goal created");
+      };
+    }
+
+    function openMayaModal() {
+      openModal(
+        "<div class='modal-head'><h3 class='modal-title'>Add Maya Mini Entry</h3><button type='button' class='icon-btn' id='mClose'>✕</button></div>" +
+        "<div class='field'><label>Label</label><input id='myLabel' class='input' placeholder='e.g., Weekly Payment #1' /></div>" +
+        "<div class='grid-3'>" +
+          "<div class='field'><label>Date</label><input id='myDate' type='date' class='input' value='" + todayISO() + "' /></div>" +
+          "<div class='field'><label>Expected</label><input id='myExp' type='number' step='0.01' class='input' value='0' /></div>" +
+          "<div class='field'><label>Actual Paid</label><input id='myAct' type='number' step='0.01' class='input' value='0' /></div>" +
+        "</div>" +
+        "<div class='modal-footer'><button type='button' class='btn btn-outline' id='mCancel'>Cancel</button><button type='button' class='btn btn-primary' id='mySaveBtn'>Save</button></div>"
+      );
+      document.getElementById("mClose").onclick = closeModal;
+      document.getElementById("mCancel").onclick = closeModal;
+      document.getElementById("mySaveBtn").onclick = function () {
+        var lbl = document.getElementById("myLabel").value.trim();
+        if (!lbl) { showToast("Enter a label"); return; }
+        state.mayaPayments.push({ id: uid("maya"), label: lbl, date: document.getElementById("myDate").value || todayISO(), expected: Number(document.getElementById("myExp").value) || 0, actual: Number(document.getElementById("myAct").value) || 0, reconciled: false });
+        saveState(); closeModal(); render(); showToast("Maya entry added");
+      };
+    }
+
+    function exportJsonBackup() {
+      var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "pitaka-backup.json";
+      a.click();
+      showToast("JSON backup exported");
+    }
+
+    // 2-Step Clear All Data Flow
+    function openClearDataStep1Modal() {
+      openModal(
+        "<div class='modal-head'><h3 class='modal-title'>Clear All Data?</h3><button type='button' class='icon-btn' id='mClose'>✕</button></div>" +
+        "<p class='small muted' style='margin-top:0;'>This will permanently erase all <b>wallets, transactions, budgets, bills, Ipon goals, and Maya Mini entries</b> stored on this device.</p>" +
+        "<div style='margin:14px 0;padding:12px;border-radius:14px;background:var(--surface-alt);border:1px solid var(--border);'>" +
+          "<div class='xs muted' style='margin-bottom:8px;'>Recommended before proceeding:</div>" +
+          "<button type='button' class='btn btn-soft btn-sm' id='cdBackupBtn'>Export JSON Backup First</button>" +
+        "</div>" +
+        "<div class='modal-footer'>" +
+          "<button type='button' class='btn btn-outline' id='mCancel'>Cancel</button>" +
+          "<button type='button' class='btn btn-danger' id='cdContinueBtn'>Continue</button>" +
+        "</div>"
+      );
+      document.getElementById("mClose").onclick = closeModal;
+      document.getElementById("mCancel").onclick = closeModal;
+      document.getElementById("cdBackupBtn").onclick = exportJsonBackup;
+      document.getElementById("cdContinueBtn").onclick = openClearDataStep2Modal;
+    }
+
+    function openClearDataStep2Modal() {
+      openModal(
+        "<div class='modal-head'><div style='display:flex;align-items:center;gap:8px;'><span class='badge badge-expense'>FINAL WARNING</span><h3 class='modal-title'>Confirm Wipe</h3></div><button type='button' class='icon-btn' id='mClose'>✕</button></div>" +
+        "<p class='small' style='margin-top:0;'><b>Are you absolutely sure?</b> This action cannot be undone.</p>" +
+        "<label style='display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:14px;background:rgba(217,123,102,0.10);border:1px solid rgba(217,123,102,0.35);cursor:pointer;margin-bottom:12px;'>" +
+          "<input type='checkbox' id='cdConfirmCheck' style='margin-top:2px;' />" +
+          "<span class='xs'>I understand all my local Pitaka data will be permanently deleted</span>" +
+        "</label>" +
+        "<div class='modal-footer'>" +
+          "<button type='button' class='btn btn-outline' id='cdBackBtn'>Back</button>" +
+          "<button type='button' class='btn btn-danger' id='cdFinalBtn' disabled>Yes, Permanently Clear All Data</button>" +
+        "</div>"
+      );
+      document.getElementById("mClose").onclick = closeModal;
+      document.getElementById("cdBackBtn").onclick = openClearDataStep1Modal;
+      var chk = document.getElementById("cdConfirmCheck");
+      var fin = document.getElementById("cdFinalBtn");
+      chk.onchange = function () { fin.disabled = !chk.checked; };
+      fin.onclick = function () {
+        if (!chk.checked) return;
+        safeRemoveItem(STORAGE_KEY);
+        state = buildEmptyState(true);
+        saveState();
+        closeModal();
+        currentTab = "home";
+        render();
+        showToast("All data cleared. Pitaka is fresh and ready.");
+      };
+    }
+
+    function openMobileDrawer() {
+      var items = getNavItems();
+      openModal(
+        "<div class='modal-head'><h3 class='modal-title'>Navigate Pitaka</h3><button type='button' class='icon-btn' id='mClose'>✕</button></div>" +
+        "<div style='display:flex;flex-direction:column;gap:8px;'>" +
+          items.map(function (it) {
+            return "<button type='button' class='btn btn-soft' style='justify-content:flex-start;font-size:14px;' data-drawer-nav='" + it.id + "'>" + it.icon + " &nbsp;" + esc(it.label) + "</button>";
+          }).join("") +
+        "</div>"
+      );
+      document.getElementById("mClose").onclick = closeModal;
+      document.querySelectorAll("[data-drawer-nav]").forEach(function (b) {
+        b.onclick = function () { currentTab = b.getAttribute("data-drawer-nav"); closeModal(); render(); };
+      });
+    }
+
+    // ============ MAIN RENDER ============
+    function render() {
+      applyTheme();
+      document.getElementById("sidebarLogo").innerHTML = pitakaLogoSVG(36);
+      document.getElementById("mobileLogo").innerHTML = pitakaLogoSVG(30);
+      document.getElementById("lockLogo").innerHTML = pitakaLogoSVG(56);
+      document.getElementById("mobileModeBtn").textContent = state.settings.mode === "dark" ? "☀" : "🌙";
+
+      var navItems = getNavItems();
+      document.getElementById("sidebarNav").innerHTML = navItems.map(function (it) {
+        return "<button type='button' class='nav-btn " + (currentTab === it.id ? "active" : "") + "' data-nav='" + it.id + "'><span>" + it.icon + "</span><span>" + esc(it.label) + "</span></button>";
+      }).join("");
+
+      document.getElementById("bottomNav").innerHTML =
+        "<button type='button' class='bnav-btn " + (currentTab === "home" ? "active" : "") + "' data-nav='home'><span>🏠</span><span>Home</span></button>" +
+        "<button type='button' class='bnav-btn " + (currentTab === "activity" ? "active" : "") + "' data-nav='activity'><span>⇄</span><span>Activity</span></button>" +
+        "<button type='button' class='bnav-fab' id='mobileAddBtn' title='Add Transaction'>+</button>" +
+        "<button type='button' class='bnav-btn " + (currentTab === "calendar" ? "active" : "") + "' data-nav='calendar'><span>📅</span><span>Calendar</span></button>" +
+        "<button type='button' class='bnav-btn " + (currentTab === "budgets" ? "active" : "") + "' data-nav='budgets'><span>📊</span><span>Budgets</span></button>";
+
+      var main = document.getElementById("appMain");
+      if (currentTab === "home") main.innerHTML = renderHome();
+      else if (currentTab === "activity") main.innerHTML = renderActivity();
+      else if (currentTab === "calendar") main.innerHTML = renderCalendar();
+      else if (currentTab === "budgets") main.innerHTML = renderBudgets();
+      else if (currentTab === "wallets") main.innerHTML = renderWallets();
+      else if (currentTab === "goals") main.innerHTML = renderGoals();
+      else if (currentTab === "maya" && state.settings.enableMaya) main.innerHTML = renderMaya();
+      else if (currentTab === "settings") main.innerHTML = renderSettings();
+      else { currentTab = "home"; main.innerHTML = renderHome(); }
+
+      bindEvents();
+      document.getElementById("lockScreen").classList.toggle("open", !unlocked);
+    }
+
+    function bindEvents() {
+      document.querySelectorAll("[data-nav]").forEach(function (el) {
+        el.onclick = function () { currentTab = el.getAttribute("data-nav"); render(); };
+      });
+      document.querySelectorAll("[data-cycle]").forEach(function (el) {
+        el.onclick = function () { state.settings.cycle = el.getAttribute("data-cycle"); saveState(); render(); };
+      });
+      document.querySelectorAll("[data-act-type]").forEach(function (el) {
+        el.onclick = function () { actFilter.type = el.getAttribute("data-act-type"); render(); };
+      });
+      document.querySelectorAll("[data-cal-view]").forEach(function (el) {
+        el.onclick = function () { calState.view = el.getAttribute("data-cal-view"); render(); };
+      });
+      document.querySelectorAll("[data-cal-day]").forEach(function (el) {
+        el.onclick = function () { calState.selectedDate = el.getAttribute("data-cal-day"); render(); };
+      });
+      document.querySelectorAll("[data-bstat]").forEach(function (el) {
+        el.onclick = function () { budgetFilter.status = el.getAttribute("data-bstat"); render(); };
+      });
+      document.querySelectorAll("[data-mfilt]").forEach(function (el) {
+        el.onclick = function () { mayaFilter = el.getAttribute("data-mfilt"); render(); };
+      });
+      document.querySelectorAll("[data-set-theme]").forEach(function (el) {
+        el.onclick = function () { state.settings.theme = el.getAttribute("data-set-theme"); saveState(); render(); };
+      });
+      document.querySelectorAll("[data-edit-tx]").forEach(function (el) {
+        el.onclick = function () {
+          var tx = state.transactions.find(function (x) { return x.id === el.getAttribute("data-edit-tx"); });
+          if (tx) openTxModal(tx);
+        };
+      });
+      document.querySelectorAll("[data-edit-wallet]").forEach(function (el) {
+        el.onclick = function () {
+          var w = getWalletById(el.getAttribute("data-edit-wallet"));
+          if (w) openWalletModal(w);
+        };
+      });
+      document.querySelectorAll("[data-edit-cat]").forEach(function (el) {
+        el.onclick = function () {
+          var c = getCatById(el.getAttribute("data-edit-cat"));
+          if (c) openCatModal(c);
+        };
+      });
+      document.querySelectorAll("[data-pay-bill]").forEach(function (el) {
+        el.onclick = function () {
+          var b = state.bills.find(function (x) { return x.id === el.getAttribute("data-pay-bill"); });
+          if (b) {
+            b.paid = true;
+            if (b.installment && b.paidCount < b.totalCount) b.paidCount++;
+            saveState(); render(); showToast("Bill marked as paid");
+          }
+        };
+      });
+      document.querySelectorAll("[data-del-bill]").forEach(function (el) {
+        el.onclick = function () {
+          state.bills = state.bills.filter(function (x) { return x.id !== el.getAttribute("data-del-bill"); });
+          saveState(); render(); showToast("Bill removed");
+        };
+      });
+      document.querySelectorAll("[data-toggle-lock]").forEach(function (el) {
+        el.onclick = function () {
+          var g = state.goals.find(function (x) { return x.id === el.getAttribute("data-toggle-lock"); });
+          if (g) { g.locked = !g.locked; saveState(); render(); }
+        };
+      });
+      document.querySelectorAll("[data-del-goal]").forEach(function (el) {
+        el.onclick = function () {
+          state.goals = state.goals.filter(function (x) { return x.id !== el.getAttribute("data-del-goal"); });
+          saveState(); render(); showToast("Goal deleted");
+        };
+      });
+      document.querySelectorAll("[data-topup-goal]").forEach(function (el) {
+        el.onclick = function () {
+          var g = state.goals.find(function (x) { return x.id === el.getAttribute("data-topup-goal"); });
+          if (!g) return;
+          openModal(
+            "<div class='modal-head'><h3 class='modal-title'>Top Up: " + esc(g.name) + "</h3><button type='button' class='icon-btn' id='mClose'>✕</button></div>" +
+            "<div class='field'><label>Amount (" + sym() + ")</label><input id='tuAmt' type='number' step='0.01' class='input' placeholder='500' /></div>" +
+            "<div class='modal-footer'><button type='button' class='btn btn-outline' id='mCancel'>Cancel</button><button type='button' class='btn btn-primary' id='tuSave'>Add to Goal</button></div>"
+          );
+          document.getElementById("mClose").onclick = closeModal;
+          document.getElementById("mCancel").onclick = closeModal;
+          document.getElementById("tuSave").onclick = function () {
+            var amt = Number(document.getElementById("tuAmt").value) || 0;
+            if (amt <= 0) { showToast("Enter a positive amount"); return; }
+            g.saved = (Number(g.saved) || 0) + amt;
+            saveState(); closeModal(); render(); showToast("Goal topped up");
+          };
+        };
+      });
+      document.querySelectorAll("[data-rec-maya]").forEach(function (el) {
+        el.onclick = function () {
+          var p = state.mayaPayments.find(function (x) { return x.id === el.getAttribute("data-rec-maya"); });
+          if (p) { p.reconciled = true; saveState(); render(); showToast("Entry reconciled"); }
+        };
+      });
+      document.querySelectorAll("[data-del-maya]").forEach(function (el) {
+        el.onclick = function () {
+          state.mayaPayments = state.mayaPayments.filter(function (x) { return x.id !== el.getAttribute("data-del-maya"); });
+          saveState(); render(); showToast("Entry deleted");
+        };
+      });
+
+      var bindClick = function (id, fn) { var e = document.getElementById(id); if (e) e.onclick = fn; };
+      bindClick("homeAddBtn", function () { openTxModal(); });
+      bindClick("homeEmptyAddBtn", function () { openTxModal(); });
+      bindClick("actAddBtn", function () { openTxModal(); });
+      bindClick("actEmptyAddBtn", function () { openTxModal(); });
+      bindClick("mobileAddBtn", function () { openTxModal(); });
+      bindClick("calAddDayBtn", function () { openTxModal(null, calState.selectedDate); });
+      bindClick("openLibBtn", openBudgetLibraryModal);
+      bindClick("budgetEmptyLibBtn", openBudgetLibraryModal);
+      bindClick("addCatBtn", function () { openCatModal(); });
+      bindClick("addWalletBtn", function () { openWalletModal(); });
+      bindClick("walletEmptyAddBtn", function () { openWalletModal(); });
+      bindClick("addBillBtn", openBillModal);
+      bindClick("billEmptyAddBtn", openBillModal);
+      bindClick("addGoalBtn", openGoalModal);
+      bindClick("goalEmptyAddBtn", openGoalModal);
+      bindClick("addMayaBtn", openMayaModal);
+      bindClick("calPrevBtn", function () { calState.month--; if (calState.month < 0) { calState.month = 11; calState.year--; } render(); });
+      bindClick("calNextBtn", function () { calState.month++; if (calState.month > 11) { calState.month = 0; calState.year++; } render(); });
+      bindClick("savePaycheckBtn", function () {
+        state.settings.expectedPaycheck = Number(document.getElementById("paycheckInput").value) || 0;
+        saveState(); render(); showToast("Expected paycheck saved");
+      });
+      bindClick("settingsModeBtn", function () { state.settings.mode = state.settings.mode === "dark" ? "light" : "dark"; saveState(); render(); });
+      bindClick("savePinBtn", function () {
+        var v = document.getElementById("setPinInput").value.trim();
+        if (v && !/^\d{4}$/.test(v)) { showToast("PIN must be exactly 4 digits"); return; }
+        state.settings.pin = v;
+        saveState(); showToast(v ? "4-digit PIN saved" : "PIN lock disabled");
+      });
+      bindClick("expJsonBtn", exportJsonBackup);
+      bindClick("expCsvBtn", function () {
+        var rows = ["Date,Type,Title,Amount,Wallet,Category"];
+        state.transactions.forEach(function (t) {
+          var w = getWalletById(t.walletId);
+          var c = getCatById(t.categoryId);
+          rows.push([t.date, t.type, "\"" + (t.title || "").replace(/"/g, '""') + "\"", t.amount, w ? w.name : "", c ? c.name : ""].join(","));
+        });
+        var blob = new Blob([rows.join("\n")], { type: "text/csv" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "pitaka-transactions.csv";
+        a.click();
+        showToast("CSV exported");
+      });
+      bindClick("clearAllDataBtn", openClearDataStep1Modal);
+
+      var sInput = document.getElementById("actSearchInput");
+      if (sInput) sInput.oninput = function (e) { actFilter.q = e.target.value; render(); var n = document.getElementById("actSearchInput"); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } };
+      var bgSel = document.getElementById("budgetGroupSel");
+      if (bgSel) bgSel.onchange = function (e) { budgetFilter.group = e.target.value; render(); };
+      var bsSel = document.getElementById("budgetSortSel");
+      if (bsSel) bsSel.onchange = function (e) { budgetFilter.sort = e.target.value; render(); };
+      var mayaChk = document.getElementById("mayaToggleChk");
+      if (mayaChk) mayaChk.onchange = function (e) { state.settings.enableMaya = e.target.checked; saveState(); render(); showToast(e.target.checked ? "Maya Mini enabled" : "Maya Mini hidden"); };
+      var curSel = document.getElementById("currencySel");
+      if (curSel) curSel.onchange = function (e) { state.settings.currency = e.target.value; saveState(); render(); };
+      var impInput = document.getElementById("impJsonInput");
+      if (impInput) impInput.onchange = function (e) {
+        var f = e.target.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function () {
+          try {
+            var parsed = JSON.parse(r.result);
+            if (parsed && parsed.settings && Array.isArray(parsed.wallets)) {
+              state = parsed; saveState(); render(); showToast("Backup restored");
+            } else { showToast("Invalid backup file"); }
+          } catch (err) { showToast("Could not read JSON file"); }
+        };
+        r.readAsText(f);
+      };
+    }
+
+    document.getElementById("mobileModeBtn").onclick = function () { state.settings.mode = state.settings.mode === "dark" ? "light" : "dark"; saveState(); render(); };
+    document.getElementById("sidebarModeBtn").onclick = function () { state.settings.mode = state.settings.mode === "dark" ? "light" : "dark"; saveState(); render(); };
+    document.getElementById("mobileMenuBtn").onclick = openMobileDrawer;
+    document.getElementById("pinUnlockBtn").onclick = function () {
+      var val = document.getElementById("pinUnlockInput").value;
+      if (val === state.settings.pin) { unlocked = true; document.getElementById("pinError").textContent = ""; render(); }
+      else { document.getElementById("pinError").textContent = "Incorrect PIN. Try again."; }
+    };
+
+    render();
+  })();
+  </script>
+</body>
+</html>
