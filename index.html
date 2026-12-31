@@ -607,7 +607,7 @@
 </head>
 <body>
 
-  <!-- Top Sticky Header (NO Dark/Light mode toggle here — lives inside Settings & Data Safety) -->
+  <!-- Top Sticky Header (No Dark/Light toggle here — lives inside Settings & Data Safety) -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo" aria-hidden="true">
@@ -672,11 +672,11 @@
         <div class="modal-head" style="margin-bottom:10px;">
           <div>
             <h2 class="modal-title">Choose a Wallet Template</h2>
-            <div class="xs muted">37 built-in Philippine bank, digital bank, e-wallet, credit &amp; BNPL presets</div>
+            <div class="xs muted">Built-in Philippine bank, digital bank, e-wallet, credit &amp; BNPL presets</div>
           </div>
           <button type="button" class="icon-btn" data-action="close-wallet-creator">✕</button>
         </div>
-        <input id="wcSearchInput" class="input" placeholder="Search BDO, BPI, GoTyme, SeaBank, GCash, Maya, SPayLater..." style="margin-bottom:10px;" />
+        <input id="wcSearchInput" class="input" placeholder="Search BDO, BPI, AUB, Salmon, GoTyme, SeaBank, GCash, Maya, SPayLater..." style="margin-bottom:10px;" />
         <div id="wcGroupPills" class="pill-row"></div>
       </div>
     </div>
@@ -719,9 +719,9 @@
     "use strict";
 
     // ============================================================
-    // 1. CONSTANTS, 5 THEMES & 37 PHILIPPINE WALLET PRESETS
+    // 1. CONSTANTS, 5 THEMES & PHILIPPINE WALLET PRESETS
     // ============================================================
-    var STORAGE_KEY = "pitaka_pwa_v10_installable";
+    var STORAGE_KEY = "pitaka_pwa_v11_clean";
     var WALLET_GROUPS = ["All", "Traditional Banks", "Digital Banks", "Credit Cards", "E-Wallets", "BNPL / PayLater", "Cash & Others"];
 
     var THEMES = [
@@ -733,7 +733,7 @@
     ];
 
     var WALLET_TEMPLATES = [
-      // Traditional Banks (10)
+      // Traditional Banks (12 incl. AUB & PSBank)
       { id: "t-bdo", name: "BDO", group: "Traditional Banks", type: "bank", rate: 0.0625, tag: "DEBIT", grad: "linear-gradient(135deg,#0d3b66,#1d5fa7 60%,#0a2644)", note: "BDO savings / payroll" },
       { id: "t-bpi", name: "BPI", group: "Traditional Banks", type: "bank", rate: 0.0625, tag: "DEBIT", grad: "linear-gradient(135deg,#7a1622,#b52a37 60%,#4d0d15)", note: "BPI #SaveUp / payroll" },
       { id: "t-mb", name: "Metrobank", group: "Traditional Banks", type: "bank", rate: 0.0625, tag: "DEBIT", grad: "linear-gradient(135deg,#123e7a,#2461b0 60%,#0b254a)", note: "Metrobank deposit account" },
@@ -744,13 +744,18 @@
       { id: "t-pnb", name: "PNB", group: "Traditional Banks", type: "bank", rate: 0.0625, tag: "DEBIT", grad: "linear-gradient(135deg,#1b4332,#2d6a4f 60%,#0d241b)", note: "PNB deposit account" },
       { id: "t-cbc", name: "Chinabank", group: "Traditional Banks", type: "bank", rate: 0.125, tag: "DEBIT", grad: "linear-gradient(135deg,#7f1d1d,#b91c1c 60%,#450a0a)", note: "Chinabank deposit" },
       { id: "t-ewb", name: "EastWest", group: "Traditional Banks", type: "bank", rate: 0.1, tag: "DEBIT", grad: "linear-gradient(135deg,#581c87,#7e22ce 60%,#3b0764)", note: "EastWest savings account" },
-      // Digital Banks (9)
+      { id: "t-aub", name: "AUB", group: "Traditional Banks", type: "bank", rate: 0.125, tag: "DEBIT", grad: "linear-gradient(135deg,#7f1d1d,#c81e1e 60%,#3f0d0d)", note: "Asia United Bank deposit / payroll" },
+      { id: "t-psbank", name: "PSBank", group: "Traditional Banks", type: "bank", rate: 0.1, tag: "DEBIT", grad: "linear-gradient(135deg,#1d4ed8,#0284c7 60%,#1e3a8a)", note: "PSBank savings / payroll" },
+      // Digital Banks (12 incl. Salmon, GSave, Komo)
+      { id: "t-salmon-bank", name: "Salmon", group: "Digital Banks", type: "bank", rate: 6.0, tag: "DIGIBANK", grad: "linear-gradient(135deg,#c2410c,#fb7185 60%,#7c2d12)", note: "Salmon Bank savings / time deposit" },
       { id: "t-maya-bank", name: "Maya Bank", group: "Digital Banks", type: "bank", rate: 3.5, tag: "DIGIBANK", grad: "linear-gradient(135deg,#0f3d2e,#16a34a 60%,#09261d)", note: "Base rate (boostable)" },
+      { id: "t-gsave", name: "GCash GSave", group: "Digital Banks", type: "bank", rate: 2.5, tag: "DIGIBANK", grad: "linear-gradient(135deg,#0369a1,#0284c7 60%,#0c4a6e)", note: "GSave partner savings" },
       { id: "t-gotyme", name: "GoTyme", group: "Digital Banks", type: "bank", rate: 3.5, tag: "DIGIBANK", grad: "linear-gradient(135deg,#0c4a6e,#0284c7 60%,#082f49)", note: "Go Save account" },
       { id: "t-seabank", name: "SeaBank", group: "Digital Banks", type: "bank", rate: 4.0, tag: "DIGIBANK", grad: "linear-gradient(135deg,#c2410c,#f97316 60%,#7c2d12)", note: "Daily interest crediting" },
       { id: "t-tonik", name: "Tonik", group: "Digital Banks", type: "bank", rate: 4.0, tag: "DIGIBANK", grad: "linear-gradient(135deg,#4c1d95,#7c3aed 60%,#2e1065)", note: "Solo or group stash" },
       { id: "t-cimb", name: "CIMB", group: "Digital Banks", type: "bank", rate: 2.5, tag: "DIGIBANK", grad: "linear-gradient(135deg,#991b1b,#dc2626 60%,#5c1010)", note: "GSave / UpSave account" },
       { id: "t-ownbank", name: "OwnBank", group: "Digital Banks", type: "bank", rate: 3.8, tag: "DIGIBANK", grad: "linear-gradient(135deg,#1d4ed8,#0ea5e9 60%,#1e3a8a)", note: "OwnIt daily interest" },
+      { id: "t-komo", name: "Komo", group: "Digital Banks", type: "bank", rate: 2.5, tag: "DIGIBANK", grad: "linear-gradient(135deg,#0f766e,#14b8a6 60%,#134e4a)", note: "EastWest Komo savings" },
       { id: "t-netbank", name: "Netbank", group: "Digital Banks", type: "bank", rate: 4.0, tag: "DIGIBANK", grad: "linear-gradient(135deg,#0f4c5c,#2c7da0 60%,#082931)", note: "Netbank Mobile savings" },
       { id: "t-diskar", name: "DiskarTech", group: "Digital Banks", type: "bank", rate: 4.88, tag: "DIGIBANK", grad: "linear-gradient(135deg,#065f46,#059669 60%,#022c22)", note: "RCBC DiskarTech savings" },
       { id: "t-unobank", name: "UnoBank", group: "Digital Banks", type: "bank", rate: 3.75, tag: "DIGIBANK", grad: "linear-gradient(135deg,#312e81,#4f46e5 60%,#1e1b4b)", note: "#UNOready daily interest" },
@@ -760,19 +765,24 @@
       { id: "t-grabpay", name: "GrabPay", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#065f46,#00b14f 60%,#033829)", note: "Grab rides & food" },
       { id: "t-shopeepay", name: "ShopeePay", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#b43403,#ee4d2d 60%,#7a2102)", note: "Shopee wallet & QR Ph" },
       { id: "t-coins", name: "Coins.ph", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#1e3a8a,#2563eb 60%,#0f1f4b)", note: "PHP wallet & bills" },
-      // Credit Cards (7)
+      // Credit Cards (11 incl. Salmon Credit, Chinabank, PNB, Maya Black/Landers)
+      { id: "t-salmon-cc", name: "Salmon Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 15, dueDay: 5, tag: "CREDIT", grad: "linear-gradient(135deg,#9f1239,#f97316 60%,#4c0519)", note: "Salmon revolving credit line" },
+      { id: "t-ub-cc", name: "UnionBank/Citi Credit", group: "Credit Cards", type: "credit", limit: 55000, stmtDay: 15, dueDay: 3, tag: "CREDIT", grad: "linear-gradient(135deg,#78350f,#b45309 60%,#451a03)", note: "Rewards / NAFFL card" },
       { id: "t-bdo-cc", name: "BDO Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 15, dueDay: 5, tag: "CREDIT", grad: "linear-gradient(135deg,#1f2937,#374151 60%,#0f172a)", note: "Cashback / Rewards card" },
       { id: "t-bpi-cc", name: "BPI Credit", group: "Credit Cards", type: "credit", limit: 60000, stmtDay: 12, dueDay: 2, tag: "CREDIT", grad: "linear-gradient(135deg,#581c2c,#881337 60%,#2e0e17)", note: "BPI Blue / Gold / Amore" },
-      { id: "t-ub-cc", name: "UnionBank/Citi Credit", group: "Credit Cards", type: "credit", limit: 55000, stmtDay: 15, dueDay: 3, tag: "CREDIT", grad: "linear-gradient(135deg,#78350f,#b45309 60%,#451a03)", note: "Rewards / NAFFL card" },
       { id: "t-mb-cc", name: "Metrobank Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 10, dueDay: 1, tag: "CREDIT", grad: "linear-gradient(135deg,#0f2a52,#1e4d8c 60%,#08172e)", note: "Titanium / M Free" },
       { id: "t-rcbc-cc", name: "RCBC Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 18, dueDay: 12, tag: "CREDIT", grad: "linear-gradient(135deg,#1e293b,#334155 60%,#0f172a)", note: "Unli 0% installment ready" },
-      { id: "t-ewb-cc", name: "EastWest Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 20, dueDay: 14, tag: "CREDIT", grad: "linear-gradient(135deg,#4c1d95,#6d28d9 60%,#2e1065)", note: "EastWest rewards card" },
       { id: "t-sb-cc", name: "Security Bank Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 25, dueDay: 16, tag: "CREDIT", grad: "linear-gradient(135deg,#134e4a,#0f766e 60%,#092725)", note: "Wave cashback card" },
-      // BNPL / PayLater (4)
+      { id: "t-ewb-cc", name: "EastWest Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 20, dueDay: 14, tag: "CREDIT", grad: "linear-gradient(135deg,#4c1d95,#6d28d9 60%,#2e1065)", note: "EastWest rewards card" },
+      { id: "t-cbc-cc", name: "Chinabank Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 15, dueDay: 5, tag: "CREDIT", grad: "linear-gradient(135deg,#7f1d1d,#991b1b 60%,#450a0a)", note: "Chinabank Velvet / Freedom" },
+      { id: "t-pnb-cc", name: "PNB Credit", group: "Credit Cards", type: "credit", limit: 40000, stmtDay: 18, dueDay: 10, tag: "CREDIT", grad: "linear-gradient(135deg,#1b4332,#2d6a4f 60%,#0d241b)", note: "PNB Ze-Lo / Essential" },
+      { id: "t-maya-cc", name: "Maya Black / Landers", group: "Credit Cards", type: "credit", limit: 45000, stmtDay: 20, dueDay: 10, tag: "CREDIT", grad: "linear-gradient(135deg,#09090b,#15803d 65%,#052e16)", note: "Maya Landers / Black card" },
+      // BNPL / PayLater (5)
       { id: "t-spay", name: "SPayLater", group: "BNPL / PayLater", type: "bnpl", limit: 15000, stmtDay: 25, dueDay: 5, tag: "BNPL", grad: "linear-gradient(135deg,#9a3412,#ea580c 60%,#5c1d0a)", note: "Shopee PayLater" },
       { id: "t-lazpay", name: "LazPayLater", group: "BNPL / PayLater", type: "bnpl", limit: 15000, stmtDay: 15, dueDay: 25, tag: "BNPL", grad: "linear-gradient(135deg,#1e3a8a,#db2777 60%,#0f172a)", note: "Lazada PayLater" },
       { id: "t-atome", name: "Atome", group: "BNPL / PayLater", type: "bnpl", limit: 15000, stmtDay: 5, dueDay: 15, tag: "BNPL", grad: "linear-gradient(135deg,#3f6212,#84cc16 60%,#1a2e05)", note: "3-month split or monthly" },
       { id: "t-billease", name: "BillEase", group: "BNPL / PayLater", type: "bnpl", limit: 20000, stmtDay: 1, dueDay: 15, tag: "BNPL", grad: "linear-gradient(135deg,#065f46,#0d9488 60%,#042f2e)", note: "Installment shopping line" },
+      { id: "t-ggives", name: "GCash GGives / GCredit", group: "BNPL / PayLater", type: "bnpl", limit: 20000, stmtDay: 1, dueDay: 15, tag: "BNPL", grad: "linear-gradient(135deg,#004aad,#00a2ff 60%,#002f6c)", note: "GGives / GCredit line" },
       // Cash & Others (2)
       { id: "t-cash", name: "Cash on Hand", group: "Cash & Others", type: "cash", rate: 0, tag: "CASH", grad: "linear-gradient(135deg,#193326,#2d5c45 60%,#0f1f17)", note: "Physical wallet bills & coins" },
       { id: "t-vault", name: "Emergency Vault", group: "Cash & Others", type: "cash", rate: 0, tag: "VAULT", grad: "linear-gradient(135deg,#273c32,#426654 60%,#15241d)", note: "Offline reserve fund" }
@@ -798,7 +808,7 @@
     function buildEmptyState() {
       return {
         clearedFlag: true,
-        settings: { theme: "forest-clay", mode: "dark", mayaEnabled: false, paydayAlloc: 0 },
+        settings: { theme: "forest-clay", mode: "dark", mayaEnabled: false, paydayAlloc: 0, walletViewMode: "grid" },
         wallets: [],
         categories: [],
         transactions: [],
@@ -845,7 +855,7 @@
     var currentTab = "dashboard";
     var selectedMonth = getCurrentMonthKey();
     var walletGroupFilter = "All";
-    var walletViewMode = "grid";
+    var walletViewMode = (state.settings && state.settings.walletViewMode) || "grid";
     var walletReorderMode = false;
     var dragWalletId = null;
     var deckIndex = 0;
@@ -1071,7 +1081,7 @@
         return "<button type='button' class='side-item " + (currentTab === it.tab ? "active" : "") + "' data-action='nav' data-tab='" + it.tab + "'><span>" + it.icon + "</span><span>" + esc(it.label) + "</span></button>";
       }).join("");
     }
-    function loadSampleData() {
+    function seedInitialSampleData() {
       var now = new Date();
       var ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
       var pm = new Date(now.getFullYear(), now.getMonth() - 1, 1);
@@ -1084,7 +1094,8 @@
           theme: (state.settings && state.settings.theme) || "forest-clay",
           mode: (state.settings && state.settings.mode) || "dark",
           mayaEnabled: false,
-          paydayAlloc: 48000
+          paydayAlloc: 48000,
+          walletViewMode: (state.settings && state.settings.walletViewMode) || "grid"
         },
         wallets: [
           { id: "w_bpi", name: "BPI", group: "Traditional Banks", type: "bank", balance: 42500, limit: 0, rate: 0.0625, stmtDay: 0, dueDay: 0, dueDate: "", replenishLimit: true, qrImage: "", last4: "4821", tag: "DEBIT", grad: "linear-gradient(135deg,#7a1622,#b52a37 60%,#4d0d15)", note: "Payroll & transfers" },
@@ -1128,7 +1139,6 @@
       };
       saveState();
       render();
-      showToast("Sample Philippine data loaded!");
     }
 
     // ============================================================
@@ -1151,7 +1161,7 @@
       }, 0);
 
       var html = "<div class='pill-row' style='margin-bottom:12px;'>" +
-        [["budgets","📊 Budgets"],["recurring","🔁 Recurring"],["receivables","🤝 Who Owes You"],["goals","🎯 Goals"],["settings","⚙️ Settings"]].map(function (it) {
+        [["budgets","📊 Budgets"],["recurring","🔁 Recurring"],["receivables","🤝 Who Owes You"],["goals","🎯 Goals"]].map(function (it) {
           return "<button type='button' class='pill' data-action='nav' data-tab='" + it[0] + "'>" + it[1] + "</button>";
         }).join("") +
       "</div>";
@@ -1200,10 +1210,10 @@
       "</div>";
 
       if (!state.wallets.length && !state.transactions.length) {
-        return html + "<div class='card empty-box'><div style='font-size:32px;'>👛</div><div class='empty-title'>Welcome to Pitaka</div><div class='empty-desc'>Your offline personal finance tracker is ready. Create your first wallet or load realistic Philippine sample data to explore.</div><div class='empty-actions'><button type='button' class='btn btn-primary' data-action='open-wallet-creator'>+ Create Wallet</button><button type='button' class='btn btn-soft' data-action='load-sample'>✨ Load Sample Data</button></div></div>";
+        return html + "<div class='card empty-box'><div style='font-size:32px;'>👛</div><div class='empty-title'>Welcome to Pitaka</div><div class='empty-desc'>Your offline personal finance tracker is ready. Create your first wallet to get started.</div><div class='empty-actions'><button type='button' class='btn btn-primary' data-action='open-wallet-creator'>+ Create Wallet</button></div></div>";
       }
 
-      // Budget Spending Tracker (grouped by MAIN budget group name — NO wallets preview on Home)
+      // Budget Spending Tracker (grouped by MAIN budget group name)
       var spentByCatDash = {};
       state.transactions.forEach(function (t) {
         if (t.type !== "expense" || !txMatchesMonth(t, selectedMonth)) return;
@@ -1384,7 +1394,7 @@
         return "<button type='button' class='pill " + (walletGroupFilter === g ? "active" : "") + "' data-action='filter-wallet-group' data-group='" + esc(g) + "'>" + esc(g) + " (" + (counts[g] || 0) + ")</button>";
       }).join("") + "</div>";
 
-      if (!filtered.length) return html + "<div class='card empty-box'><div style='font-size:30px;'>💳</div><div class='empty-title'>No wallets here</div><div class='empty-desc'>Pick from 37 Philippine templates in the 2-step Smart Wallet Creator.</div><button type='button' class='btn btn-primary' data-action='open-wallet-creator'>+ Create Wallet</button></div>";
+      if (!filtered.length) return html + "<div class='card empty-box'><div style='font-size:30px;'>💳</div><div class='empty-title'>No wallets here</div><div class='empty-desc'>Pick from built-in Philippine templates in the 2-step Smart Wallet Creator.</div><button type='button' class='btn btn-primary' data-action='open-wallet-creator'>+ Create Wallet</button></div>";
 
       if (walletViewMode === "grid" || walletViewMode === "2col") {
         var gridCls = walletViewMode === "2col" ? "grid-cards-2col" : "grid-cards";
@@ -1501,7 +1511,7 @@
       return "<h2 class='section-title' style='margin-bottom:12px;'>Settings &amp; Data Safety</h2>" +
         "<div class='card'><h3 class='section-title' style='margin-bottom:10px;'>Appearance</h3><label class='toggle-row' style='margin-bottom:10px;'><div><div class='small bold'>Dark / Light Mode</div><div class='xs muted'>Currently: " + (curMode === "light" ? "Light Mode" : "Dark Mode") + "</div></div><button type='button' class='btn btn-soft btn-sm' data-action='toggle-mode'>" + (curMode === "light" ? "🌙 Switch to Dark" : "☀️ Switch to Light") + "</button></label><div class='small bold' style='margin-bottom:8px;'>Theme (5 Switchable Palettes)</div><div style='display:grid;gap:8px;'>" + themeBtns + "</div></div>" +
         "<div class='card'><h3 class='section-title' style='margin-bottom:10px;'>Optional Modules</h3><label class='toggle-row'><div><div class='small bold'>Maya Mini Payments</div><div class='xs muted'>Enable Maya statement reconciliation in menu</div></div><input type='checkbox' id='mayaToggle' " + (state.settings.mayaEnabled ? "checked" : "") + " /></label></div>" +
-        "<div class='card'><h3 class='section-title' style='margin-bottom:10px;'>Offline Backup &amp; Sample Data</h3><div style='display:flex;flex-wrap:wrap;gap:8px;'><button type='button' class='btn btn-soft' data-action='export-json'>Export JSON Backup</button><label class='btn btn-soft' style='cursor:pointer;'>Import JSON Backup<input type='file' id='importJsonInput' accept='.json' class='hidden' /></label><button type='button' class='btn btn-soft' data-action='export-csv'>Export Transactions CSV</button><button type='button' class='btn btn-primary' data-action='load-sample'>✨ Load Sample Data</button></div></div>" +
+        "<div class='card'><h3 class='section-title' style='margin-bottom:10px;'>Offline Backup</h3><div style='display:flex;flex-wrap:wrap;gap:8px;'><button type='button' class='btn btn-soft' data-action='export-json'>Export JSON Backup</button><label class='btn btn-soft' style='cursor:pointer;'>Import JSON Backup<input type='file' id='importJsonInput' accept='.json' class='hidden' /></label><button type='button' class='btn btn-soft' data-action='export-csv'>Export Transactions CSV</button></div></div>" +
         "<div class='card' style='border-color:rgba(242,132,130,0.4);'><h3 class='section-title text-expense' style='margin-bottom:6px;'>Danger Zone</h3><div class='xs muted' style='margin-bottom:10px;'>Permanently erase all local Pitaka data. Protected by a 2-step warning modal.</div><button type='button' class='btn btn-danger' data-action='open-clear-step1'>Clear All Data</button></div>";
     }
 
@@ -1920,13 +1930,16 @@
       else if (act === "close-menu" || (act === "close-menu-bg" && e.target.id === "menuOverlay")) document.getElementById("menuOverlay").classList.add("hidden");
       else if (act === "toggle-mode") {
         state.settings.mode = (state.settings.mode === "light") ? "dark" : "light";
-        saveState();
-        render();
+        saveState(); render();
         showToast(state.settings.mode === "light" ? "Light mode enabled" : "Dark mode enabled");
       }
       else if (act === "set-theme") { state.settings.theme = btn.getAttribute("data-theme"); saveState(); render(); showToast("Theme updated"); }
-      else if (act === "load-sample") loadSampleData();
-      else if (act === "set-wallet-view") { walletViewMode = btn.getAttribute("data-view"); if (walletViewMode === "deck") walletReorderMode = false; render(); }
+      else if (act === "set-wallet-view") {
+        walletViewMode = btn.getAttribute("data-view");
+        state.settings.walletViewMode = walletViewMode;
+        if (walletViewMode === "deck") walletReorderMode = false;
+        saveState(); render();
+      }
       else if (act === "toggle-wallet-reorder") { walletReorderMode = !walletReorderMode; render(); }
       else if (act === "move-wallet-left") moveWalletRelative(id, -1);
       else if (act === "move-wallet-right") moveWalletRelative(id, 1);
@@ -2242,23 +2255,21 @@
       document.querySelectorAll(".wallet-card-slot").forEach(function (el) { el.classList.remove("dragging", "drag-over"); });
     });
 
-    // Boot: Auto-load sample data ONLY on very first visit (when localStorage key is unset)
+    // Guarded Service Worker Registration (safe in sandboxed preview iframes)
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+
+    // Boot: Pre-seed sample data ONLY on very first visit (when storage is completely empty)
     if (isFirstVisit) {
-      loadSampleData();
+      seedInitialSampleData();
     } else {
       processAutoLogs();
       render();
     }
   })();
-  </script>
-
-  <!-- Safe Relative Service Worker Registration for GitHub Pages PWA -->
-  <script>
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
   </script>
 </body>
 </html>
