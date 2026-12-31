@@ -2,20 +2,22 @@
 <html lang="en" data-theme="forest-clay" data-mode="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f1f17" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1f17" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pitaka" />
   <title>Pitaka — Offline Personal Finance PWA</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23102018'/%3E%3Crect x='10' y='19' width='44' height='30' rx='9' fill='none' stroke='%23d4af37' stroke-width='4'/%3E%3Cpath d='M16 19v-3a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v3' fill='none' stroke='%23d4af37' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='34' r='4.5' fill='%23d4af37'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230d1f17'/%3E%3Crect x='10' y='19' width='44' height='30' rx='9' fill='none' stroke='%23d4af37' stroke-width='4'/%3E%3Cpath d='M16 19v-3a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v3' fill='none' stroke='%23d4af37' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='34' r='4.5' fill='%23d4af37'/%3E%3C/svg%3E" />
   <style>
     /* ============================================================
        1. DESIGN SYSTEM & 5 SWITCHABLE THEMES (DARK & LIGHT MODES)
        ============================================================ */
     :root, [data-theme="forest-clay"] {
-      --bg: #0f1f17;
-      --bg-grad: radial-gradient(circle at 12% 0%, #1d3c2d 0%, #0f1f17 58%, #0a140f 100%);
+      --bg: #0d1f17;
+      --bg-grad: radial-gradient(circle at 12% 0%, #1d3c2d 0%, #0d1f17 58%, #0a140f 100%);
       --surface: #152c21;
       --surface-alt: #1b382a;
       --surface-elev: #214433;
@@ -30,7 +32,7 @@
       --warn: #f4b860;
       --shadow-clay: 0 10px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -2px 6px rgba(0,0,0,0.28);
       --shadow-soft: 0 6px 14px rgba(0,0,0,0.26);
-      --nav-bg: rgba(15,31,23,0.95);
+      --nav-bg: rgba(13,31,23,0.95);
     }
     [data-theme="maroon-cream"] {
       --bg: #261217;
@@ -216,7 +218,7 @@
       background: var(--bg-grad); background-color: var(--bg); color: var(--text);
       overflow-x: hidden;
     }
-    body { padding-bottom: 110px; }
+    body { padding-bottom: 115px; }
     button, input, select, textarea { font-family: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; }
     .num { font-variant-numeric: tabular-nums; }
@@ -235,7 +237,7 @@
     .topbar {
       position: sticky; top: 0; z-index: 200;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 14px;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
       background: var(--nav-bg); backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -260,7 +262,7 @@
     }
     .icon-btn:active { transform: scale(0.94); }
 
-    .container { max-width: 980px; margin: 0 auto; padding: 14px 14px 115px; }
+    .container { max-width: 980px; margin: 0 auto; padding: 14px 14px 120px; }
 
     /* Clay Cards */
     .card {
@@ -356,7 +358,7 @@
     .empty-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 
     /* ============================================================
-       3. COMPACT SIGNATURE VIRTUAL CARDS (Clean Face Only, No SVG Logos)
+       3. COMPACT SIGNATURE VIRTUAL CARDS (Clean Face Only)
        ============================================================ */
     .vcard {
       position: relative; border-radius: 16px; padding: 12px 14px; color: #fff;
@@ -471,7 +473,7 @@
 
     /* Bottom Navigation Bar (5 Items) */
     .bottom-nav {
-      position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 300;
+      position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 300;
       width: calc(100% - 20px); max-width: 520px;
       display: grid; grid-template-columns: 1fr 1fr 64px 1fr 1fr; align-items: center;
       background: var(--nav-bg); backdrop-filter: blur(18px);
@@ -504,7 +506,7 @@
     .modal {
       width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 24px 24px 0 0; padding: 18px 16px 26px;
+      border-radius: 24px 24px 0 0; padding: 18px 16px calc(26px + env(safe-area-inset-bottom));
       box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
     }
     @media (min-width: 640px) { .modal { border-radius: 24px; padding: 20px; } }
@@ -519,7 +521,8 @@
       display: flex; flex-direction: column; overflow: hidden;
     }
     .fullwin-head {
-      padding: 14px 16px; background: var(--nav-bg); backdrop-filter: blur(14px);
+      padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+      background: var(--nav-bg); backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .fullwin-head-inner { max-width: 1120px; margin: 0 auto; }
@@ -558,8 +561,8 @@
     }
     .side-drawer {
       width: 280px; max-width: 84vw; height: 100%; background: var(--surface);
-      border-left: 1px solid var(--border); padding: 16px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 8px;
+      border-left: 1px solid var(--border); padding: calc(16px + env(safe-area-inset-top)) 16px 24px;
+      overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
     }
     .side-item {
       display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
@@ -570,7 +573,7 @@
 
     /* Toast */
     .toast {
-      position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%); z-index: 1200;
+      position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1200;
       background: var(--surface-elev); color: var(--text); border: 1px solid var(--primary);
       padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
       box-shadow: 0 10px 26px rgba(0,0,0,0.45); white-space: nowrap; max-width: 92vw;
@@ -604,7 +607,7 @@
 </head>
 <body>
 
-  <!-- Top Sticky Header -->
+  <!-- Top Sticky Header (NO Dark/Light mode toggle here — lives inside Settings & Data Safety) -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo" aria-hidden="true">
@@ -718,7 +721,7 @@
     // ============================================================
     // 1. CONSTANTS, 5 THEMES & 37 PHILIPPINE WALLET PRESETS
     // ============================================================
-    var STORAGE_KEY = "pitaka_pwa_v9_stable";
+    var STORAGE_KEY = "pitaka_pwa_v10_installable";
     var WALLET_GROUPS = ["All", "Traditional Banks", "Digital Banks", "Credit Cards", "E-Wallets", "BNPL / PayLater", "Cash & Others"];
 
     var THEMES = [
@@ -924,14 +927,9 @@
       var md = (state.settings && state.settings.mode) || "dark";
       document.documentElement.setAttribute("data-theme", th);
       document.documentElement.setAttribute("data-mode", md);
-      var meta = document.querySelector("meta[name='theme-color']");
+      var meta = document.getElementById("meta-theme-color");
       if (meta) {
-        meta.setAttribute("content", md === "light" ? "#f3f7f4" : "#0f1f17");
-      }
-      var btn = document.getElementById("modeToggleBtn");
-      if (btn) {
-        btn.textContent = md === "light" ? "🌙" : "☀️";
-        btn.title = md === "light" ? "Switch to Dark Mode" : "Switch to Light Mode";
+        meta.setAttribute("content", md === "light" ? "#f3f7f4" : "#0d1f17");
       }
     }
     function getWalletById(id) {
@@ -1066,7 +1064,7 @@
         { tab: "goals", icon: "🎯", label: "Goals (Ipon)" }
       ];
       if (state.settings.mayaEnabled) items.push({ tab: "maya", icon: "📱", label: "Maya Mini Payments" });
-      items.push({ tab: "settings", icon: "⚙️", label: "Settings & Backup" });
+      items.push({ tab: "settings", icon: "⚙️", label: "Settings & Data Safety" });
       var el = document.getElementById("menuItems");
       if (!el) return;
       el.innerHTML = items.map(function (it) {
@@ -2252,6 +2250,15 @@
       render();
     }
   })();
+  </script>
+
+  <!-- Safe Relative Service Worker Registration for GitHub Pages PWA -->
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
