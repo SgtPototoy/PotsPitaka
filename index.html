@@ -2,22 +2,22 @@
 <html lang="en" data-theme="forest-clay" data-mode="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d1f17" id="meta-theme-color" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f1f17" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pitaka" />
   <title>Pitaka — Offline Personal Finance PWA</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230d1f17'/%3E%3Crect x='10' y='19' width='44' height='30' rx='9' fill='none' stroke='%23d4af37' stroke-width='4'/%3E%3Cpath d='M16 19v-3a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v3' fill='none' stroke='%23d4af37' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='34' r='4.5' fill='%23d4af37'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23102018'/%3E%3Crect x='10' y='19' width='44' height='30' rx='9' fill='none' stroke='%23d4af37' stroke-width='4'/%3E%3Cpath d='M16 19v-3a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v3' fill='none' stroke='%23d4af37' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='34' r='4.5' fill='%23d4af37'/%3E%3C/svg%3E" />
   <style>
     /* ============================================================
        1. DESIGN SYSTEM & 5 SWITCHABLE THEMES (DARK & LIGHT MODES)
        ============================================================ */
     :root, [data-theme="forest-clay"] {
-      --bg: #0d1f17;
-      --bg-grad: radial-gradient(circle at 12% 0%, #1d3c2d 0%, #0d1f17 58%, #0a140f 100%);
+      --bg: #0f1f17;
+      --bg-grad: radial-gradient(circle at 12% 0%, #1d3c2d 0%, #0f1f17 58%, #0a140f 100%);
       --surface: #152c21;
       --surface-alt: #1b382a;
       --surface-elev: #214433;
@@ -32,7 +32,7 @@
       --warn: #f4b860;
       --shadow-clay: 0 10px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -2px 6px rgba(0,0,0,0.28);
       --shadow-soft: 0 6px 14px rgba(0,0,0,0.26);
-      --nav-bg: rgba(13,31,23,0.95);
+      --nav-bg: rgba(15,31,23,0.95);
     }
     [data-theme="maroon-cream"] {
       --bg: #261217;
@@ -218,7 +218,7 @@
       background: var(--bg-grad); background-color: var(--bg); color: var(--text);
       overflow-x: hidden;
     }
-    body { padding-bottom: 115px; }
+    body { padding-bottom: 110px; }
     button, input, select, textarea { font-family: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; }
     .num { font-variant-numeric: tabular-nums; }
@@ -237,7 +237,7 @@
     .topbar {
       position: sticky; top: 0; z-index: 200;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      padding: 10px 14px;
       background: var(--nav-bg); backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -262,7 +262,7 @@
     }
     .icon-btn:active { transform: scale(0.94); }
 
-    .container { max-width: 980px; margin: 0 auto; padding: 14px 14px 120px; }
+    .container { max-width: 980px; margin: 0 auto; padding: 14px 14px 115px; }
 
     /* Clay Cards */
     .card {
@@ -357,9 +357,7 @@
     .empty-desc { font-size: 13px; color: var(--muted); margin: 0 auto 14px; max-width: 380px; }
     .empty-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 
-    /* ============================================================
-       3. COMPACT SIGNATURE VIRTUAL CARDS (Clean Face Only)
-       ============================================================ */
+    /* Compact Signature Virtual Cards (Clean Face Only) */
     .vcard {
       position: relative; border-radius: 16px; padding: 12px 14px; color: #fff;
       overflow: hidden; min-height: 122px; width: 100%; text-align: left;
@@ -473,7 +471,7 @@
 
     /* Bottom Navigation Bar (5 Items) */
     .bottom-nav {
-      position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 300;
+      position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 300;
       width: calc(100% - 20px); max-width: 520px;
       display: grid; grid-template-columns: 1fr 1fr 64px 1fr 1fr; align-items: center;
       background: var(--nav-bg); backdrop-filter: blur(18px);
@@ -506,7 +504,7 @@
     .modal {
       width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 24px 24px 0 0; padding: 18px 16px calc(26px + env(safe-area-inset-bottom));
+      border-radius: 24px 24px 0 0; padding: 18px 16px 26px;
       box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
     }
     @media (min-width: 640px) { .modal { border-radius: 24px; padding: 20px; } }
@@ -514,15 +512,14 @@
     .modal-title { font-size: 17px; font-weight: 800; margin: 0; }
     .modal-footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
-    /* Step 1: Full-Window Wallet Template Picker (z-index: 900) */
+    /* Step 1: Full-Window Wallet Template Picker */
     .fullwin-overlay {
       position: fixed; inset: 0; z-index: 900;
       background: var(--bg-grad); background-color: var(--bg);
       display: flex; flex-direction: column; overflow: hidden;
     }
     .fullwin-head {
-      padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
-      background: var(--nav-bg); backdrop-filter: blur(14px);
+      padding: 14px 16px; background: var(--nav-bg); backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .fullwin-head-inner { max-width: 1120px; margin: 0 auto; }
@@ -539,7 +536,7 @@
     }
     .custom-tpl-card:hover { border-color: var(--primary); }
 
-    /* Step 2: Dedicated Detail / Edit Drawer (z-index: 950) */
+    /* Step 2: Dedicated Wallet Detail / Edit Drawer */
     #walletDrawerOverlay { z-index: 950; }
     .drawer-preview-wrap {
       position: relative; border-radius: 18px; padding: 3px;
@@ -561,8 +558,8 @@
     }
     .side-drawer {
       width: 280px; max-width: 84vw; height: 100%; background: var(--surface);
-      border-left: 1px solid var(--border); padding: calc(16px + env(safe-area-inset-top)) 16px 24px;
-      overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+      border-left: 1px solid var(--border); padding: 16px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 8px;
     }
     .side-item {
       display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
@@ -573,7 +570,7 @@
 
     /* Toast */
     .toast {
-      position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1200;
+      position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%); z-index: 1200;
       background: var(--surface-elev); color: var(--text); border: 1px solid var(--primary);
       padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
       box-shadow: 0 10px 26px rgba(0,0,0,0.45); white-space: nowrap; max-width: 92vw;
@@ -607,7 +604,7 @@
 </head>
 <body>
 
-  <!-- Top Sticky Header (No Dark/Light toggle here — lives inside Settings & Data Safety) -->
+  <!-- Top Sticky Header (Strictly NO Dark/Light toggle here) -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo" aria-hidden="true">
@@ -665,7 +662,7 @@
     </div>
   </div>
 
-  <!-- Step 1: Full-Window Wallet Template Picker (z-index: 900) -->
+  <!-- Step 1: Full-Window Wallet Template Picker -->
   <div id="walletCreatorOverlay" class="fullwin-overlay hidden">
     <div class="fullwin-head">
       <div class="fullwin-head-inner">
@@ -676,7 +673,7 @@
           </div>
           <button type="button" class="icon-btn" data-action="close-wallet-creator">✕</button>
         </div>
-        <input id="wcSearchInput" class="input" placeholder="Search BDO, BPI, AUB, Salmon, GoTyme, SeaBank, GCash, Maya, SPayLater..." style="margin-bottom:10px;" />
+        <input id="wcSearchInput" class="input" placeholder="Search AUB, BDO, BPI, Salmon, GoTyme, SeaBank, GCash, Maya..." style="margin-bottom:10px;" />
         <div id="wcGroupPills" class="pill-row"></div>
       </div>
     </div>
@@ -685,7 +682,7 @@
     </div>
   </div>
 
-  <!-- Step 2: Dedicated Wallet Detail / Edit Drawer (z-index: 950) -->
+  <!-- Step 2: Dedicated Wallet Detail / Edit Drawer -->
   <div id="walletDrawerOverlay" class="overlay hidden" data-backdrop-close="wallet-drawer">
     <div class="modal" id="walletDrawerContent"></div>
   </div>
@@ -719,9 +716,10 @@
     "use strict";
 
     // ============================================================
-    // 1. CONSTANTS, 5 THEMES & PHILIPPINE WALLET PRESETS
+    // 1. CONSTANTS, 5 THEMES & 45+ PHILIPPINE WALLET PRESETS
     // ============================================================
-    var STORAGE_KEY = "pitaka_pwa_v11_clean";
+    var STORAGE_KEY = "pitaka_pwa_v10_clean";
+    var memoryStore = null;
     var WALLET_GROUPS = ["All", "Traditional Banks", "Digital Banks", "Credit Cards", "E-Wallets", "BNPL / PayLater", "Cash & Others"];
 
     var THEMES = [
@@ -733,56 +731,59 @@
     ];
 
     var WALLET_TEMPLATES = [
-      // Traditional Banks (12 incl. AUB & PSBank)
+      // Traditional Banks (12)
       { id: "t-bdo", name: "BDO", group: "Traditional Banks", type: "bank", rate: 0.0625, tag: "DEBIT", grad: "linear-gradient(135deg,#0d3b66,#1d5fa7 60%,#0a2644)", note: "BDO savings / payroll" },
       { id: "t-bpi", name: "BPI", group: "Traditional Banks", type: "bank", rate: 0.0625, tag: "DEBIT", grad: "linear-gradient(135deg,#7a1622,#b52a37 60%,#4d0d15)", note: "BPI #SaveUp / payroll" },
       { id: "t-mb", name: "Metrobank", group: "Traditional Banks", type: "bank", rate: 0.0625, tag: "DEBIT", grad: "linear-gradient(135deg,#123e7a,#2461b0 60%,#0b254a)", note: "Metrobank deposit account" },
       { id: "t-ub", name: "UnionBank", group: "Traditional Banks", type: "bank", rate: 0.1, tag: "DEBIT", grad: "linear-gradient(135deg,#b45309,#ea580c 60%,#78350f)", note: "UnionBank personal savings" },
       { id: "t-rcbc", name: "RCBC", group: "Traditional Banks", type: "bank", rate: 0.15, tag: "DEBIT", grad: "linear-gradient(135deg,#1e3a8a,#3b82f6 60%,#112254)", note: "RCBC OneAccount" },
       { id: "t-sb", name: "Security Bank", group: "Traditional Banks", type: "bank", rate: 0.1, tag: "DEBIT", grad: "linear-gradient(135deg,#0f4c5c,#1f7a8c 60%,#092f39)", note: "Easy / AllAccess savings" },
-      { id: "t-lbp", name: "Landbank", group: "Traditional Banks", type: "bank", rate: 0.05, tag: "DEBIT", grad: "linear-gradient(135deg,#165b33,#2c8a52 60%,#0d381f)", note: "Landbank ATM / payroll" },
+      { id: "t-lbp", name: "LandBank", group: "Traditional Banks", type: "bank", rate: 0.05, tag: "DEBIT", grad: "linear-gradient(135deg,#165b33,#2c8a52 60%,#0d381f)", note: "LandBank ATM / payroll" },
       { id: "t-pnb", name: "PNB", group: "Traditional Banks", type: "bank", rate: 0.0625, tag: "DEBIT", grad: "linear-gradient(135deg,#1b4332,#2d6a4f 60%,#0d241b)", note: "PNB deposit account" },
-      { id: "t-cbc", name: "Chinabank", group: "Traditional Banks", type: "bank", rate: 0.125, tag: "DEBIT", grad: "linear-gradient(135deg,#7f1d1d,#b91c1c 60%,#450a0a)", note: "Chinabank deposit" },
+      { id: "t-cbc", name: "ChinaBank", group: "Traditional Banks", type: "bank", rate: 0.125, tag: "DEBIT", grad: "linear-gradient(135deg,#7f1d1d,#b91c1c 60%,#450a0a)", note: "ChinaBank deposit" },
       { id: "t-ewb", name: "EastWest", group: "Traditional Banks", type: "bank", rate: 0.1, tag: "DEBIT", grad: "linear-gradient(135deg,#581c87,#7e22ce 60%,#3b0764)", note: "EastWest savings account" },
-      { id: "t-aub", name: "AUB", group: "Traditional Banks", type: "bank", rate: 0.125, tag: "DEBIT", grad: "linear-gradient(135deg,#7f1d1d,#c81e1e 60%,#3f0d0d)", note: "Asia United Bank deposit / payroll" },
-      { id: "t-psbank", name: "PSBank", group: "Traditional Banks", type: "bank", rate: 0.1, tag: "DEBIT", grad: "linear-gradient(135deg,#1d4ed8,#0284c7 60%,#1e3a8a)", note: "PSBank savings / payroll" },
-      // Digital Banks (12 incl. Salmon, GSave, Komo)
-      { id: "t-salmon-bank", name: "Salmon", group: "Digital Banks", type: "bank", rate: 6.0, tag: "DIGIBANK", grad: "linear-gradient(135deg,#c2410c,#fb7185 60%,#7c2d12)", note: "Salmon Bank savings / time deposit" },
+      { id: "t-aub", name: "AUB", group: "Traditional Banks", type: "bank", rate: 0.125, tag: "DEBIT", grad: "linear-gradient(135deg,#1e3a5f,#0ea5e9 60%,#0c1f38)", note: "Asia United Bank / HelloMoney" },
+      { id: "t-psbank", name: "PSBank", group: "Traditional Banks", type: "bank", rate: 0.1, tag: "DEBIT", grad: "linear-gradient(135deg,#0f4c81,#2563eb 60%,#0b2e52)", note: "PSBank savings / payroll" },
+      // Digital Banks (12)
+      { id: "t-salmon", name: "Salmon", group: "Digital Banks", type: "bank", rate: 8.88, tag: "DIGIBANK", grad: "linear-gradient(135deg,#c2410c,#fb7185 60%,#7c2d12)", note: "Salmon high-yield savings / time deposit" },
       { id: "t-maya-bank", name: "Maya Bank", group: "Digital Banks", type: "bank", rate: 3.5, tag: "DIGIBANK", grad: "linear-gradient(135deg,#0f3d2e,#16a34a 60%,#09261d)", note: "Base rate (boostable)" },
-      { id: "t-gsave", name: "GCash GSave", group: "Digital Banks", type: "bank", rate: 2.5, tag: "DIGIBANK", grad: "linear-gradient(135deg,#0369a1,#0284c7 60%,#0c4a6e)", note: "GSave partner savings" },
       { id: "t-gotyme", name: "GoTyme", group: "Digital Banks", type: "bank", rate: 3.5, tag: "DIGIBANK", grad: "linear-gradient(135deg,#0c4a6e,#0284c7 60%,#082f49)", note: "Go Save account" },
       { id: "t-seabank", name: "SeaBank", group: "Digital Banks", type: "bank", rate: 4.0, tag: "DIGIBANK", grad: "linear-gradient(135deg,#c2410c,#f97316 60%,#7c2d12)", note: "Daily interest crediting" },
       { id: "t-tonik", name: "Tonik", group: "Digital Banks", type: "bank", rate: 4.0, tag: "DIGIBANK", grad: "linear-gradient(135deg,#4c1d95,#7c3aed 60%,#2e1065)", note: "Solo or group stash" },
       { id: "t-cimb", name: "CIMB", group: "Digital Banks", type: "bank", rate: 2.5, tag: "DIGIBANK", grad: "linear-gradient(135deg,#991b1b,#dc2626 60%,#5c1010)", note: "GSave / UpSave account" },
       { id: "t-ownbank", name: "OwnBank", group: "Digital Banks", type: "bank", rate: 3.8, tag: "DIGIBANK", grad: "linear-gradient(135deg,#1d4ed8,#0ea5e9 60%,#1e3a8a)", note: "OwnIt daily interest" },
-      { id: "t-komo", name: "Komo", group: "Digital Banks", type: "bank", rate: 2.5, tag: "DIGIBANK", grad: "linear-gradient(135deg,#0f766e,#14b8a6 60%,#134e4a)", note: "EastWest Komo savings" },
       { id: "t-netbank", name: "Netbank", group: "Digital Banks", type: "bank", rate: 4.0, tag: "DIGIBANK", grad: "linear-gradient(135deg,#0f4c5c,#2c7da0 60%,#082931)", note: "Netbank Mobile savings" },
       { id: "t-diskar", name: "DiskarTech", group: "Digital Banks", type: "bank", rate: 4.88, tag: "DIGIBANK", grad: "linear-gradient(135deg,#065f46,#059669 60%,#022c22)", note: "RCBC DiskarTech savings" },
       { id: "t-unobank", name: "UnoBank", group: "Digital Banks", type: "bank", rate: 3.75, tag: "DIGIBANK", grad: "linear-gradient(135deg,#312e81,#4f46e5 60%,#1e1b4b)", note: "#UNOready daily interest" },
-      // E-Wallets (5)
+      { id: "t-komo", name: "Komo", group: "Digital Banks", type: "bank", rate: 2.5, tag: "DIGIBANK", grad: "linear-gradient(135deg,#5b21b6,#8b5cf6 60%,#2e1065)", note: "EastWest Komo digital savings" },
+      { id: "t-gsave", name: "GCash GSave", group: "Digital Banks", type: "bank", rate: 2.6, tag: "DIGIBANK", grad: "linear-gradient(135deg,#003d99,#0ea5e9 60%,#002255)", note: "GSave marketplace savings" },
+      // E-Wallets (6)
       { id: "t-gcash", name: "GCash", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#004aad,#007bff 60%,#002f6c)", note: "Everyday mobile wallet" },
-      { id: "t-maya-w", name: "Maya Wallet", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#064e3b,#10b981 60%,#022c22)", note: "Maya spend & bills" },
+      { id: "t-maya-w", name: "Maya", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#064e3b,#10b981 60%,#022c22)", note: "Maya spend & bills" },
       { id: "t-grabpay", name: "GrabPay", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#065f46,#00b14f 60%,#033829)", note: "Grab rides & food" },
       { id: "t-shopeepay", name: "ShopeePay", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#b43403,#ee4d2d 60%,#7a2102)", note: "Shopee wallet & QR Ph" },
       { id: "t-coins", name: "Coins.ph", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#1e3a8a,#2563eb 60%,#0f1f4b)", note: "PHP wallet & bills" },
-      // Credit Cards (11 incl. Salmon Credit, Chinabank, PNB, Maya Black/Landers)
-      { id: "t-salmon-cc", name: "Salmon Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 15, dueDay: 5, tag: "CREDIT", grad: "linear-gradient(135deg,#9f1239,#f97316 60%,#4c0519)", note: "Salmon revolving credit line" },
-      { id: "t-ub-cc", name: "UnionBank/Citi Credit", group: "Credit Cards", type: "credit", limit: 55000, stmtDay: 15, dueDay: 3, tag: "CREDIT", grad: "linear-gradient(135deg,#78350f,#b45309 60%,#451a03)", note: "Rewards / NAFFL card" },
+      { id: "t-paypal", name: "PayPal", group: "E-Wallets", type: "ewallet", rate: 0, tag: "E-WALLET", grad: "linear-gradient(135deg,#003087,#0070ba 60%,#001c64)", note: "Online & freelance transfers" },
+      // Credit Cards (11)
+      { id: "t-salmon-cc", name: "Salmon Credit", group: "Credit Cards", type: "credit", limit: 30000, stmtDay: 15, dueDay: 5, tag: "CREDIT", grad: "linear-gradient(135deg,#9f1239,#fb7185 60%,#4c0519)", note: "Salmon revolving credit line" },
       { id: "t-bdo-cc", name: "BDO Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 15, dueDay: 5, tag: "CREDIT", grad: "linear-gradient(135deg,#1f2937,#374151 60%,#0f172a)", note: "Cashback / Rewards card" },
       { id: "t-bpi-cc", name: "BPI Credit", group: "Credit Cards", type: "credit", limit: 60000, stmtDay: 12, dueDay: 2, tag: "CREDIT", grad: "linear-gradient(135deg,#581c2c,#881337 60%,#2e0e17)", note: "BPI Blue / Gold / Amore" },
+      { id: "t-ub-cc", name: "UnionBank/Citi Credit", group: "Credit Cards", type: "credit", limit: 55000, stmtDay: 15, dueDay: 3, tag: "CREDIT", grad: "linear-gradient(135deg,#78350f,#b45309 60%,#451a03)", note: "Rewards / NAFFL card" },
       { id: "t-mb-cc", name: "Metrobank Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 10, dueDay: 1, tag: "CREDIT", grad: "linear-gradient(135deg,#0f2a52,#1e4d8c 60%,#08172e)", note: "Titanium / M Free" },
       { id: "t-rcbc-cc", name: "RCBC Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 18, dueDay: 12, tag: "CREDIT", grad: "linear-gradient(135deg,#1e293b,#334155 60%,#0f172a)", note: "Unli 0% installment ready" },
-      { id: "t-sb-cc", name: "Security Bank Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 25, dueDay: 16, tag: "CREDIT", grad: "linear-gradient(135deg,#134e4a,#0f766e 60%,#092725)", note: "Wave cashback card" },
       { id: "t-ewb-cc", name: "EastWest Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 20, dueDay: 14, tag: "CREDIT", grad: "linear-gradient(135deg,#4c1d95,#6d28d9 60%,#2e1065)", note: "EastWest rewards card" },
-      { id: "t-cbc-cc", name: "Chinabank Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 15, dueDay: 5, tag: "CREDIT", grad: "linear-gradient(135deg,#7f1d1d,#991b1b 60%,#450a0a)", note: "Chinabank Velvet / Freedom" },
-      { id: "t-pnb-cc", name: "PNB Credit", group: "Credit Cards", type: "credit", limit: 40000, stmtDay: 18, dueDay: 10, tag: "CREDIT", grad: "linear-gradient(135deg,#1b4332,#2d6a4f 60%,#0d241b)", note: "PNB Ze-Lo / Essential" },
-      { id: "t-maya-cc", name: "Maya Black / Landers", group: "Credit Cards", type: "credit", limit: 45000, stmtDay: 20, dueDay: 10, tag: "CREDIT", grad: "linear-gradient(135deg,#09090b,#15803d 65%,#052e16)", note: "Maya Landers / Black card" },
-      // BNPL / PayLater (5)
+      { id: "t-sb-cc", name: "Security Bank Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 25, dueDay: 16, tag: "CREDIT", grad: "linear-gradient(135deg,#134e4a,#0f766e 60%,#092725)", note: "Wave cashback card" },
+      { id: "t-cbc-cc", name: "ChinaBank Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 15, dueDay: 6, tag: "CREDIT", grad: "linear-gradient(135deg,#7f1d1d,#991b1b 60%,#450a0a)", note: "Velvet / Freedom / Prime" },
+      { id: "t-pnb-cc", name: "PNB Credit", group: "Credit Cards", type: "credit", limit: 50000, stmtDay: 20, dueDay: 10, tag: "CREDIT", grad: "linear-gradient(135deg,#14532d,#166534 60%,#052e16)", note: "Zelo / Essentials card" },
+      { id: "t-maya-cc", name: "Maya Black / Landers", group: "Credit Cards", type: "credit", limit: 45000, stmtDay: 22, dueDay: 12, tag: "CREDIT", grad: "linear-gradient(135deg,#09090b,#27272a 60%,#052e16)", note: "Maya Landers Cashback Everywhere" },
+      // BNPL / PayLater (7)
+      { id: "t-ggives", name: "GCash GGives", group: "BNPL / PayLater", type: "bnpl", limit: 25000, stmtDay: 1, dueDay: 15, tag: "BNPL", grad: "linear-gradient(135deg,#004aad,#0284c7 60%,#002f6c)", note: "GCash installment loan" },
+      { id: "t-gcredit", name: "GCash GCredit", group: "BNPL / PayLater", type: "bnpl", limit: 15000, stmtDay: 1, dueDay: 15, tag: "BNPL", grad: "linear-gradient(135deg,#0f4c81,#007bff 60%,#082f49)", note: "GCash revolving credit line" },
       { id: "t-spay", name: "SPayLater", group: "BNPL / PayLater", type: "bnpl", limit: 15000, stmtDay: 25, dueDay: 5, tag: "BNPL", grad: "linear-gradient(135deg,#9a3412,#ea580c 60%,#5c1d0a)", note: "Shopee PayLater" },
-      { id: "t-lazpay", name: "LazPayLater", group: "BNPL / PayLater", type: "bnpl", limit: 15000, stmtDay: 15, dueDay: 25, tag: "BNPL", grad: "linear-gradient(135deg,#1e3a8a,#db2777 60%,#0f172a)", note: "Lazada PayLater" },
+      { id: "t-sloan", name: "SLoan", group: "BNPL / PayLater", type: "bnpl", limit: 20000, stmtDay: 25, dueDay: 5, tag: "BNPL", grad: "linear-gradient(135deg,#7c2d12,#c2410c 60%,#431407)", note: "Shopee cash loan" },
       { id: "t-atome", name: "Atome", group: "BNPL / PayLater", type: "bnpl", limit: 15000, stmtDay: 5, dueDay: 15, tag: "BNPL", grad: "linear-gradient(135deg,#3f6212,#84cc16 60%,#1a2e05)", note: "3-month split or monthly" },
       { id: "t-billease", name: "BillEase", group: "BNPL / PayLater", type: "bnpl", limit: 20000, stmtDay: 1, dueDay: 15, tag: "BNPL", grad: "linear-gradient(135deg,#065f46,#0d9488 60%,#042f2e)", note: "Installment shopping line" },
-      { id: "t-ggives", name: "GCash GGives / GCredit", group: "BNPL / PayLater", type: "bnpl", limit: 20000, stmtDay: 1, dueDay: 15, tag: "BNPL", grad: "linear-gradient(135deg,#004aad,#00a2ff 60%,#002f6c)", note: "GGives / GCredit line" },
+      { id: "t-tendopay", name: "TendoPay", group: "BNPL / PayLater", type: "bnpl", limit: 15000, stmtDay: 15, dueDay: 30, tag: "BNPL", grad: "linear-gradient(135deg,#1d4ed8,#4f46e5 60%,#1e1b4b)", note: "Payroll-linked BNPL" },
       // Cash & Others (2)
       { id: "t-cash", name: "Cash on Hand", group: "Cash & Others", type: "cash", rate: 0, tag: "CASH", grad: "linear-gradient(135deg,#193326,#2d5c45 60%,#0f1f17)", note: "Physical wallet bills & coins" },
       { id: "t-vault", name: "Emergency Vault", group: "Cash & Others", type: "cash", rate: 0, tag: "VAULT", grad: "linear-gradient(135deg,#273c32,#426654 60%,#15241d)", note: "Offline reserve fund" }
@@ -803,12 +804,31 @@
     var contactlessSVG = "<svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.75)' stroke-width='2' stroke-linecap='round'><path d='M8.5 16.5a5 5 0 0 1 0-9'/><path d='M12 19a8.5 8.5 0 0 1 0-14'/><path d='M15.5 21.5a12 12 0 0 1 0-19'/></svg>";
 
     // ============================================================
-    // 2. STATE & SAFE LOCALSTORAGE
+    // 2. SAFE STORAGE & IN-MEMORY FALLBACK
     // ============================================================
+    function safeGetItem(k) {
+      try {
+        if (window.localStorage) return window.localStorage.getItem(k);
+      } catch (e) {}
+      return memoryStore;
+    }
+    function safeSetItem(k, val) {
+      memoryStore = val;
+      try {
+        if (window.localStorage) window.localStorage.setItem(k, val);
+      } catch (e) {}
+    }
+
     function buildEmptyState() {
       return {
         clearedFlag: true,
-        settings: { theme: "forest-clay", mode: "dark", mayaEnabled: false, paydayAlloc: 0, walletViewMode: "grid" },
+        settings: {
+          theme: "forest-clay",
+          mode: "dark",
+          mayaEnabled: false,
+          paydayAlloc: 0,
+          walletViewMode: "grid"
+        },
         wallets: [],
         categories: [],
         transactions: [],
@@ -821,7 +841,7 @@
 
     function loadInitialState() {
       try {
-        var raw = window.localStorage.getItem(STORAGE_KEY);
+        var raw = safeGetItem(STORAGE_KEY);
         if (!raw) return null;
         var p = JSON.parse(raw);
         var base = buildEmptyState();
@@ -847,7 +867,7 @@
 
     function saveState() {
       try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        safeSetItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
     }
 
@@ -937,12 +957,13 @@
       var md = (state.settings && state.settings.mode) || "dark";
       document.documentElement.setAttribute("data-theme", th);
       document.documentElement.setAttribute("data-mode", md);
-      var meta = document.getElementById("meta-theme-color");
+      var meta = document.querySelector("meta[name='theme-color']");
       if (meta) {
-        meta.setAttribute("content", md === "light" ? "#f3f7f4" : "#0d1f17");
+        meta.setAttribute("content", md === "light" ? "#f3f7f4" : "#0f1f17");
       }
     }
     function getWalletById(id) {
+      if (!id || id === "none") return null;
       return state.wallets.find(function (w) { return w.id === id; }) || null;
     }
     function getCatById(id) {
@@ -1009,11 +1030,21 @@
       var p = iso.split("-"), d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
       return "Next: " + d.toLocaleDateString("en-PH", { month: "short", day: "numeric", year: "numeric" });
     }
-    function advanceRecurDate(iso, freq) {
-      var p = String(iso || todayISO()).split("-"), d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-      if (freq === "weekly") d.setDate(d.getDate() + 7);
-      else if (freq === "biweekly") d.setDate(d.getDate() + 14);
-      else d.setMonth(d.getMonth() + 1);
+    function advanceRecurDate(iso, freq, dayOfMonth) {
+      var p = String(iso || todayISO()).split("-");
+      var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      if (freq === "weekly") {
+        d.setDate(d.getDate() + 7);
+      } else if (freq === "biweekly") {
+        d.setDate(d.getDate() + 14);
+      } else {
+        var targetDay = parseInt(dayOfMonth, 10) || d.getDate();
+        var nextM = d.getMonth() + 1;
+        var nextY = d.getFullYear();
+        if (nextM > 11) { nextM = 0; nextY++; }
+        var maxD = new Date(nextY, nextM + 1, 0).getDate();
+        d = new Date(nextY, nextM, Math.min(targetDay, maxD));
+      }
       return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     }
     function processAutoLogs() {
@@ -1035,7 +1066,7 @@
             applyTxEffect(ntx, 1);
             logged++;
           }
-          r.dueDate = advanceRecurDate(r.dueDate, r.freq || "monthly");
+          r.dueDate = advanceRecurDate(r.dueDate, r.freq || "monthly", r.dayOfMonth);
         }
       });
       if (logged > 0) saveState();
@@ -1081,13 +1112,15 @@
         return "<button type='button' class='side-item " + (currentTab === it.tab ? "active" : "") + "' data-action='nav' data-tab='" + it.tab + "'><span>" + it.icon + "</span><span>" + esc(it.label) + "</span></button>";
       }).join("");
     }
-    function seedInitialSampleData() {
+    function loadSampleData() {
       var now = new Date();
       var ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
       var pm = new Date(now.getFullYear(), now.getMonth() - 1, 1);
       var pym = pm.getFullYear() + "-" + String(pm.getMonth() + 1).padStart(2, "0");
       var soon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 3);
       var soonDay = soon.getDate();
+      var rcvSoon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2);
+      var rcvSoonISO = rcvSoon.getFullYear() + "-" + String(rcvSoon.getMonth() + 1).padStart(2, "0") + "-" + String(rcvSoon.getDate()).padStart(2, "0");
       state = {
         clearedFlag: false,
         settings: {
@@ -1123,13 +1156,13 @@
           { id: "tx_7", type: "expense", amount: 3890, date: pym + "-18", title: "Meralco Bill", walletId: "w_bpi", toWalletId: "", categoryId: "c_elec", adjType: "none", adjAmount: 0, adjWalletId: "", adjNote: "", autoLogged: false, splits: [] }
         ],
         recurring: [
-          { id: "r_sal", title: "Monthly Salary", type: "income", amount: 48000, walletId: "w_bpi", categoryId: "", startDate: ym + "-01", dueDate: advanceRecurDate(ym + "-01", "monthly"), freq: "monthly", autoLog: true, active: true },
-          { id: "r_net", title: "PLDT Fiber", type: "expense", amount: 1699, walletId: "w_gcash", categoryId: "c_net", startDate: ym + "-10", dueDate: advanceRecurDate(ym + "-10", "monthly"), freq: "monthly", autoLog: true, active: true },
-          { id: "r_elec", title: "Meralco Bill", type: "expense", amount: 3800, walletId: "w_bpi", categoryId: "c_elec", startDate: ym + "-22", dueDate: nextCycleDate(22), freq: "monthly", autoLog: false, active: true }
+          { id: "r_sal", title: "Monthly Salary", type: "income", amount: 48000, walletId: "w_bpi", categoryId: "", startDate: ym + "-01", dueDate: advanceRecurDate(ym + "-01", "monthly", 1), freq: "monthly", dayOfMonth: 1, autoLog: true, active: true },
+          { id: "r_net", title: "PLDT Fiber", type: "expense", amount: 1699, walletId: "w_gcash", categoryId: "c_net", startDate: ym + "-10", dueDate: advanceRecurDate(ym + "-10", "monthly", 10), freq: "monthly", dayOfMonth: 10, autoLog: true, active: true },
+          { id: "r_elec", title: "Meralco Bill", type: "expense", amount: 3800, walletId: "w_bpi", categoryId: "c_elec", startDate: ym + "-22", dueDate: nextCycleDate(22), freq: "monthly", dayOfMonth: 22, autoLog: false, active: true }
         ],
         receivables: [
-          { id: "rcv_1", borrower: "Mark Santos", principal: 5000, interestType: "flat_pct", interestVal: 5, months: 1, paidAmount: 2000, walletId: "w_gcash", dueDate: nextCycleDate(28), status: "open" },
-          { id: "rcv_2", borrower: "Ana Reyes", principal: 2500, interestType: "none", interestVal: 0, months: 1, paidAmount: 0, walletId: "w_bpi", dueDate: nextCycleDate(10), status: "open" }
+          { id: "rcv_1", borrower: "Mark Santos", principal: 5000, interestType: "flat_pct", interestVal: 5, months: 1, paidAmount: 2000, fromWalletId: "w_gcash", creditWalletId: "w_gcash", walletId: "w_gcash", dueDate: rcvSoonISO, paidDate: "", status: "open" },
+          { id: "rcv_2", borrower: "Ana Reyes", principal: 2500, interestType: "none", interestVal: 0, months: 1, paidAmount: 0, fromWalletId: "none", creditWalletId: "w_bpi", walletId: "w_bpi", dueDate: nextCycleDate(10), paidDate: "", status: "open" }
         ],
         goals: [
           { id: "g_ef", name: "Emergency Fund (6 Months)", target: 150000, saved: 68400, walletId: "w_seabank", targetDate: (now.getFullYear() + 1) + "-06-30" },
@@ -1137,6 +1170,7 @@
         ],
         mayaPayments: []
       };
+      walletViewMode = state.settings.walletViewMode;
       saveState();
       render();
     }
@@ -1191,6 +1225,33 @@
               "<div><div class='small bold'>" + esc(it.wallet.name) + "</div><div class='xs text-warn bold'>" + whenTxt + " · " + esc(it.iso) + "</div></div>" +
               "<div style='display:flex;align-items:center;gap:8px;'><span class='num bold small text-expense'>" + moneyShort(it.wallet.balance) + "</span>" +
               "<button type='button' class='btn btn-primary btn-sm' style='padding:4px 9px;font-size:11px;' data-action='pay-card' data-id='" + esc(it.wallet.id) + "'>Pay</button></div>" +
+            "</div>";
+          }).join("") +
+        "</div>";
+      }
+
+      // Upcoming Who Owes You Due Dates Reminder (Receivables due within 7 days or overdue)
+      var nearDueReceivables = state.receivables.filter(function (r) {
+        var rem = Math.max(0, calcReceivableTotal(r) - (Number(r.paidAmount) || 0));
+        if (r.status === "paid" || rem <= 0 || !r.dueDate) return false;
+        var p = r.dueDate.split("-"), dObj = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        var diff = Math.round((dObj - todayStart) / 86400000);
+        return diff <= 7;
+      }).map(function (r) {
+        var p = r.dueDate.split("-"), dObj = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        var rem = Math.max(0, calcReceivableTotal(r) - (Number(r.paidAmount) || 0));
+        return { rcv: r, rem: rem, iso: r.dueDate, diffDays: Math.round((dObj - todayStart) / 86400000) };
+      }).sort(function (a, b) { return a.diffDays - b.diffDays; });
+
+      if (nearDueReceivables.length) {
+        html += "<div class='card card-tight' style='border-color:rgba(94,194,148,0.5);'>" +
+          "<div class='section-head' style='margin-bottom:8px;'><div><h3 class='section-title text-income'>🤝 Upcoming Who Owes You</h3><div class='xs muted'>" + nearDueReceivables.length + " borrower(s) due within 7 days or overdue</div></div></div>" +
+          nearDueReceivables.map(function (it) {
+            var whenTxt = it.diffDays < 0 ? "Overdue by " + Math.abs(it.diffDays) + "d" : it.diffDays === 0 ? "Due today!" : it.diffDays === 1 ? "Due tomorrow" : "Due in " + it.diffDays + " days";
+            return "<div class='list-item' style='padding:9px 10px;'>" +
+              "<div><div class='small bold'>" + esc(it.rcv.borrower) + "</div><div class='xs " + (it.diffDays < 0 ? "text-expense" : "text-income") + " bold'>" + whenTxt + " · " + esc(it.iso) + "</div></div>" +
+              "<div style='display:flex;align-items:center;gap:8px;'><span class='num bold small text-income'>" + moneyShort(it.rem) + "</span>" +
+              "<button type='button' class='btn btn-income btn-sm' style='padding:4px 9px;font-size:11px;' data-action='open-pay-receivable' data-id='" + esc(it.rcv.id) + "'>Record</button></div>" +
             "</div>";
           }).join("") +
         "</div>";
@@ -1394,7 +1455,7 @@
         return "<button type='button' class='pill " + (walletGroupFilter === g ? "active" : "") + "' data-action='filter-wallet-group' data-group='" + esc(g) + "'>" + esc(g) + " (" + (counts[g] || 0) + ")</button>";
       }).join("") + "</div>";
 
-      if (!filtered.length) return html + "<div class='card empty-box'><div style='font-size:30px;'>💳</div><div class='empty-title'>No wallets here</div><div class='empty-desc'>Pick from built-in Philippine templates in the 2-step Smart Wallet Creator.</div><button type='button' class='btn btn-primary' data-action='open-wallet-creator'>+ Create Wallet</button></div>";
+      if (!filtered.length) return html + "<div class='card empty-box'><div style='font-size:30px;'>💳</div><div class='empty-title'>No wallets here</div><div class='empty-desc'>Pick from 45+ Philippine templates in the 2-step Smart Wallet Creator.</div><button type='button' class='btn btn-primary' data-action='open-wallet-creator'>+ Create Wallet</button></div>";
 
       if (walletViewMode === "grid" || walletViewMode === "2col") {
         var gridCls = walletViewMode === "2col" ? "grid-cards-2col" : "grid-cards";
@@ -1471,18 +1532,34 @@
       if (!state.recurring.length) return html + "<div class='card empty-box'><div class='empty-title'>No recurring rules</div><div class='empty-desc'>Set up Auto-Log or Manual bills and income with Start Date, Due Date, and frequency.</div><button type='button' class='btn btn-primary' data-action='open-recurring-modal'>+ Add Rule</button></div>";
       return html + state.recurring.map(function (r) {
         var w = getWalletById(r.walletId);
-        return "<div class='list-item'><div class='list-item-left'><div class='list-ico'>" + (r.type === "income" ? "💵" : "🔁") + "</div><div><div class='list-title'>" + esc(r.title) + "</div><div class='list-sub'>" + (r.autoLog ? "AUTO-LOG" : "MANUAL") + " · " + esc(r.freq || "monthly") + " · Due " + esc(r.dueDate) + " · " + esc(w ? w.name : "No Wallet") + "</div></div></div><div class='list-right'><div class='num bold " + (r.type === "income" ? "text-income" : "text-expense") + "'>" + moneyShort(r.amount) + "</div><div style='display:flex;gap:4px;margin-top:4px;justify-content:flex-end;'><button type='button' class='btn btn-primary btn-sm' style='padding:3px 8px;font-size:10px;' data-action='log-recurring-now' data-id='" + esc(r.id) + "'>Log Now</button><button type='button' class='btn btn-danger btn-sm' style='padding:3px 7px;font-size:10px;' data-action='delete-recurring' data-id='" + esc(r.id) + "'>✕</button></div></div></div>";
+        var freqText = (r.freq === "monthly" && r.dayOfMonth) ? "monthly (day " + r.dayOfMonth + ")" : (r.freq || "monthly");
+        return "<div class='list-item clickable' data-action='edit-recurring' data-id='" + esc(r.id) + "'>" +
+          "<div class='list-item-left'><div class='list-ico'>" + (r.type === "income" ? "💵" : "🔁") + "</div><div><div class='list-title'>" + esc(r.title) + "</div><div class='list-sub'>" + (r.autoLog ? "AUTO-LOG" : "MANUAL") + " · " + esc(freqText) + " · Due " + esc(r.dueDate) + " · " + esc(w ? w.name : "No Wallet") + "</div></div></div>" +
+          "<div class='list-right'><div class='num bold " + (r.type === "income" ? "text-income" : "text-expense") + "'>" + moneyShort(r.amount) + "</div><div style='display:flex;gap:4px;margin-top:4px;justify-content:flex-end;'><button type='button' class='btn btn-primary btn-sm' style='padding:3px 8px;font-size:10px;' data-action='log-recurring-now' data-id='" + esc(r.id) + "'>Log Now</button><button type='button' class='btn btn-danger btn-sm' style='padding:3px 7px;font-size:10px;' data-action='delete-recurring' data-id='" + esc(r.id) + "'>✕</button></div></div>" +
+        "</div>";
       }).join("");
     }
 
     function renderReceivables() {
       var html = "<div class='section-head'><h2 class='section-title'>Who Owes You</h2><button type='button' class='btn btn-primary btn-sm' data-action='open-receivable-modal'>+ Add Borrower</button></div>";
-      if (!state.receivables.length) return html + "<div class='card empty-box'><div class='empty-title'>No receivables yet</div><div class='empty-desc'>Track loans with optional Flat %, Fixed ₱, or Monthly % interest and choose the wallet repayments credit.</div><button type='button' class='btn btn-primary' data-action='open-receivable-modal'>+ Add Borrower</button></div>";
+      if (!state.receivables.length) return html + "<div class='card empty-box'><div class='empty-title'>No receivables yet</div><div class='empty-desc'>Track loans with optional Flat %, Fixed ₱, or Monthly % interest. Choose None to track IOUs without affecting wallets.</div><button type='button' class='btn btn-primary' data-action='open-receivable-modal'>+ Add Borrower</button></div>";
       return html + state.receivables.map(function (r) {
-        var total = calcReceivableTotal(r), paid = Number(r.paidAmount) || 0, rem = Math.max(0, total - paid), w = getWalletById(r.walletId);
+        var total = calcReceivableTotal(r), paid = Number(r.paidAmount) || 0, rem = Math.max(0, total - paid);
+        var fromId = r.fromWalletId || "none";
+        var creditId = r.creditWalletId || r.walletId || "none";
+        var fw = fromId !== "none" ? getWalletById(fromId) : null;
+        var cw = creditId !== "none" ? getWalletById(creditId) : null;
         var pct = total > 0 ? Math.min(100, Math.round((paid / total) * 100)) : 0;
         var isPaid = r.status === "paid" || rem <= 0;
-        return "<div class='card card-tight'><div class='section-head' style='margin-bottom:6px;'><div><div class='bold'>" + esc(r.borrower) + "</div><div class='xs muted'>To: " + esc(w ? w.name : "Unassigned") + (r.dueDate ? " · Due " + esc(r.dueDate) : "") + "</div></div><span class='badge'>" + (isPaid ? "PAID" : moneyShort(rem) + " left") + "</span></div><div class='xs muted num' style='margin-bottom:6px;'>Principal " + moneyShort(r.principal) + " → Total " + moneyShort(total) + " (Paid " + moneyShort(paid) + ")</div><div class='bar' style='margin-bottom:10px;'><span style='width:" + (isPaid ? 100 : pct) + "%;'></span></div><div style='display:flex;gap:6px;flex-wrap:wrap;'>" + (!isPaid ? "<button type='button' class='btn btn-income btn-sm' data-action='open-pay-receivable' data-id='" + esc(r.id) + "'>Record Payment</button>" : "") + "<button type='button' class='btn btn-soft btn-sm' data-action='edit-receivable' data-id='" + esc(r.id) + "'>Edit</button><button type='button' class='btn btn-danger btn-sm' data-action='delete-receivable' data-id='" + esc(r.id) + "'>Delete</button></div></div>";
+        return "<div class='card card-tight'>" +
+          "<div class='section-head' style='margin-bottom:6px;'><div><div class='bold'>" + esc(r.borrower) + "</div><div class='xs muted'>From: " + esc(fw ? fw.name : "None") + " · Credit To: " + esc(cw ? cw.name : "None") + (r.dueDate ? " · Due " + esc(r.dueDate) : "") + (r.paidDate ? " · Paid " + esc(r.paidDate) : "") + "</div></div><span class='badge'>" + (isPaid ? "PAID" : moneyShort(rem) + " left") + "</span></div>" +
+          "<div class='xs muted num' style='margin-bottom:6px;'>Principal " + moneyShort(r.principal) + " → Total " + moneyShort(total) + " (Paid " + moneyShort(paid) + (r.paidDate ? " on " + esc(r.paidDate) : "") + ")</div>" +
+          "<div class='bar' style='margin-bottom:10px;'><span style='width:" + (isPaid ? 100 : pct) + "%;'></span></div>" +
+          "<div style='display:flex;gap:6px;flex-wrap:wrap;'>" +
+            (!isPaid ? "<button type='button' class='btn btn-income btn-sm' data-action='open-pay-receivable' data-id='" + esc(r.id) + "'>Record Payment</button>" : "") +
+            "<button type='button' class='btn btn-soft btn-sm' data-action='edit-receivable' data-id='" + esc(r.id) + "'>Edit</button>" +
+            "<button type='button' class='btn btn-danger btn-sm' data-action='delete-receivable' data-id='" + esc(r.id) + "'>Delete</button>" +
+          "</div></div>";
       }).join("");
     }
 
@@ -1491,7 +1568,7 @@
       if (!state.goals.length) return html + "<div class='card empty-box'><div class='empty-title'>No ipon goals yet</div><div class='empty-desc'>Save toward an emergency fund, gadget, or trip.</div><button type='button' class='btn btn-primary' data-action='open-goal-modal'>+ New Goal</button></div>";
       return html + state.goals.map(function (g) {
         var pct = g.target > 0 ? Math.min(100, Math.round((g.saved / g.target) * 100)) : 0, w = getWalletById(g.walletId);
-        return "<div class='card card-tight'><div class='section-head' style='margin-bottom:6px;'><div><div class='bold'>" + esc(g.name) + "</div><div class='xs muted num'>" + moneyShort(g.saved) + " / " + moneyShort(g.target) + (w ? " · " + esc(w.name) : "") + (g.targetDate ? " · " + esc(g.targetDate) : "") + "</div></div><span class='badge'>" + pct + "%</span></div><div class='bar' style='margin-bottom:10px;'><span style='width:" + pct + "%;'></span></div><div style='display:flex;gap:6px;flex-wrap:wrap;'><button type='button' class='btn btn-income btn-sm' data-action='deposit-goal' data-id='" + esc(g.id) + "'>+ ₱500</button><button type='button' class='btn btn-soft btn-sm' data-action='withdraw-goal' data-id='" + esc(g.id) + "'>− ₱500</button><button type='button' class='btn btn-danger btn-sm' data-action='delete-goal' data-id='" + esc(g.id) + "'>Delete</button></div></div>";
+        return "<div class='card card-tight'><div class='section-head' style='margin-bottom:6px;'><div><div class='bold'>" + esc(g.name) + "</div><div class='xs muted num'>" + moneyShort(g.saved) + " / " + moneyShort(g.target) + (w ? " · " + esc(w.name) : "") + (g.targetDate ? " · " + esc(g.targetDate) : "") + "</div></div><span class='badge'>" + pct + "%</span></div><div class='bar' style='margin-bottom:10px;'><span style='width:" + pct + "%;'></span></div><div style='display:flex;gap:6px;flex-wrap:wrap;'><button type='button' class='btn btn-income btn-sm' data-action='deposit-goal' data-id='" + esc(g.id) + "'>+ ₱500</button><button type='button' class='btn btn-soft btn-sm' data-action='withdraw-goal' data-id='" + esc(g.id) + "'>− ₱500</button><button type='button' class='btn btn-soft btn-sm' data-action='edit-goal' data-id='" + esc(g.id) + "'>Edit</button><button type='button' class='btn btn-danger btn-sm' data-action='delete-goal' data-id='" + esc(g.id) + "'>Delete</button></div></div>";
       }).join("");
     }
 
@@ -1714,17 +1791,22 @@
 
     function openReceivableModal(existing) {
       var isEdit = !!existing;
-      var wId = existing ? existing.walletId : "";
+      var fromWId = existing ? (existing.fromWalletId || "none") : "none";
+      var creditWId = existing ? (existing.creditWalletId || existing.walletId || "none") : "none";
       var iType = existing ? (existing.interestType || "none") : "none";
       var st = existing ? (existing.status || "open") : "open";
-      var wOpts = state.wallets.map(function (w) { return "<option value='" + esc(w.id) + "' " + (wId === w.id ? "selected" : "") + ">" + esc(w.name) + "</option>"; }).join("");
+      var fromOpts = "<option value='none' " + (fromWId === "none" ? "selected" : "") + ">None (Track only — no deduction)</option>" +
+        state.wallets.map(function (w) { return "<option value='" + esc(w.id) + "' " + (fromWId === w.id ? "selected" : "") + ">" + esc(w.name) + "</option>"; }).join("");
+      var creditOpts = "<option value='none' " + (creditWId === "none" ? "selected" : "") + ">None (Do not credit a wallet)</option>" +
+        state.wallets.map(function (w) { return "<option value='" + esc(w.id) + "' " + (creditWId === w.id ? "selected" : "") + ">" + esc(w.name) + "</option>"; }).join("");
       openModal(
         "<div class='modal-head'><h3 class='modal-title'>" + (isEdit ? "Edit Borrower" : "Add Borrower") + "</h3><button type='button' class='icon-btn' data-action='close-modal'>✕</button></div>" +
         "<div class='field'><label>Borrower Name</label><input id='rcvName' class='input' value='" + esc(existing ? existing.borrower : "") + "' placeholder='e.g., Juan Dela Cruz' /></div>" +
         "<div class='grid-2'><div class='field'><label>Principal (₱)</label><input id='rcvPrin' type='number' step='0.01' class='input num' value='" + esc(existing ? existing.principal : "") + "' /></div><div class='field'><label>Due Date</label><input id='rcvDue' type='date' class='input' value='" + esc(existing ? (existing.dueDate || "") : "") + "' /></div></div>" +
         "<div class='grid-2'><div class='field'><label>Interest Type</label><select id='rcvIType' class='select'><option value='none' " + (iType === "none" ? "selected" : "") + ">No Interest</option><option value='flat_pct' " + (iType === "flat_pct" ? "selected" : "") + ">Flat %</option><option value='fixed' " + (iType === "fixed" ? "selected" : "") + ">Fixed ₱</option><option value='monthly_pct' " + (iType === "monthly_pct" ? "selected" : "") + ">Monthly %</option></select></div><div class='field'><label>Interest Value</label><input id='rcvIVal' type='number' step='0.01' class='input num' value='" + esc(existing ? (existing.interestVal || 0) : 0) + "' /></div></div>" +
         "<div class='grid-2'><div class='field'><label>Months (for Monthly %)</label><input id='rcvMonths' type='number' min='1' step='1' class='input num' value='" + esc(existing ? (existing.months || 1) : 1) + "' /></div><div class='field'><label>Paid Amount Override (₱)</label><input id='rcvPaid' type='number' step='0.01' class='input num' value='" + esc(existing ? (existing.paidAmount || 0) : 0) + "' /></div></div>" +
-        "<div class='grid-2'><div class='field'><label>Allocated Wallet</label><select id='rcvWallet' class='select'>" + (wOpts || "<option value=''>No wallets</option>") + "</select></div><div class='field'><label>Status Override</label><select id='rcvStatus' class='select'><option value='open' " + (st === "open" ? "selected" : "") + ">Open</option><option value='paid' " + (st === "paid" ? "selected" : "") + ">Paid</option></select></div></div>" +
+        "<div class='grid-2'><div class='field'><label>From Wallet (When Lent)</label><select id='rcvFromWallet' class='select'>" + fromOpts + "</select></div><div class='field'><label>Credit to Wallet When Paid</label><select id='rcvCreditWallet' class='select'>" + creditOpts + "</select></div></div>" +
+        "<div class='grid-2'><div class='field'><label>Status Override</label><select id='rcvStatus' class='select'><option value='open' " + (st === "open" ? "selected" : "") + ">Open</option><option value='paid' " + (st === "paid" ? "selected" : "") + ">Paid</option></select></div><div class='field'><label>Date Paid</label><input id='rcvPaidDate' type='date' class='input' value='" + esc(existing ? (existing.paidDate || "") : "") + "' /></div></div>" +
         "<div class='modal-footer'><button type='button' class='btn btn-outline' data-action='close-modal'>Cancel</button><button type='button' class='btn btn-primary' data-action='save-receivable' data-id='" + esc(existing ? existing.id : "") + "'>" + (isEdit ? "Save Changes" : "Save") + "</button></div>"
       );
     }
@@ -1860,29 +1942,62 @@
       );
     }
 
-    function openRecurringModal() {
-      var wOpts = state.wallets.map(function (w) { return "<option value='" + esc(w.id) + "'>" + esc(w.name) + "</option>"; }).join("");
-      var cOpts = "<option value=''>None</option>" + state.categories.map(function (c) { return "<option value='" + esc(c.id) + "'>" + esc(c.group + " / " + c.name) + "</option>"; }).join("");
+    function openRecurringModal(existing) {
+      var isEdit = !!existing;
+      var curFreq = existing ? (existing.freq || "monthly") : "monthly";
+      var curDay = existing ? (existing.dayOfMonth || "") : "";
+      var curType = existing ? existing.type : "expense";
+      var curWallet = existing ? existing.walletId : "";
+      var curCat = existing ? (existing.categoryId || "") : "";
+      var wOpts = state.wallets.map(function (w) { return "<option value='" + esc(w.id) + "' " + (curWallet === w.id ? "selected" : "") + ">" + esc(w.name) + "</option>"; }).join("");
+      var cOpts = "<option value=''>None</option>" + state.categories.map(function (c) { return "<option value='" + esc(c.id) + "' " + (curCat === c.id ? "selected" : "") + ">" + esc(c.group + " / " + c.name) + "</option>"; }).join("");
+
       openModal(
-        "<div class='modal-head'><h3 class='modal-title'>New Recurring Rule</h3><button type='button' class='icon-btn' data-action='close-modal'>✕</button></div>" +
-        "<div class='field'><label>Title</label><input id='recTitle' class='input' placeholder='e.g., Internet Bill or Salary' /></div>" +
-        "<div class='grid-2'><div class='field'><label>Type</label><select id='recType' class='select'><option value='expense'>Expense / Bill</option><option value='income'>Income</option></select></div><div class='field'><label>Amount (₱)</label><input id='recAmt' type='number' class='input num' /></div></div>" +
-        "<div class='grid-2'><div class='field'><label>Start Date</label><input id='recStart' type='date' class='input' value='" + todayISO() + "' /></div><div class='field'><label>Due Date</label><input id='recDue' type='date' class='input' value='" + todayISO() + "' /></div></div>" +
-        "<div class='grid-2'><div class='field'><label>Frequency</label><select id='recFreq' class='select'><option value='monthly'>Monthly</option><option value='biweekly'>Bi-weekly</option><option value='weekly'>Weekly</option></select></div><div class='field'><label>Wallet</label><select id='recWallet' class='select'>" + (wOpts || "<option value=''>No wallets</option>") + "</select></div></div>" +
+        "<div class='modal-head'><h3 class='modal-title'>" + (isEdit ? "Edit Recurring Rule" : "New Recurring Rule") + "</h3><button type='button' class='icon-btn' data-action='close-modal'>✕</button></div>" +
+        "<div class='field'><label>Title</label><input id='recTitle' class='input' value='" + esc(existing ? existing.title : "") + "' placeholder='e.g., Internet Bill or Salary' /></div>" +
+        "<div class='grid-2'><div class='field'><label>Type</label><select id='recType' class='select'><option value='expense' " + (curType === "expense" ? "selected" : "") + ">Expense / Bill</option><option value='income' " + (curType === "income" ? "selected" : "") + ">Income</option></select></div><div class='field'><label>Amount (₱)</label><input id='recAmt' type='number' class='input num' value='" + esc(existing ? existing.amount : "") + "' /></div></div>" +
+        "<div class='grid-2'><div class='field'><label>Start Date</label><input id='recStart' type='date' class='input' value='" + esc(existing ? (existing.startDate || todayISO()) : todayISO()) + "' /></div><div class='field'><label>Due Date</label><input id='recDue' type='date' class='input' value='" + esc(existing ? (existing.dueDate || todayISO()) : todayISO()) + "' /></div></div>" +
+        "<div class='grid-2'><div class='field'><label>Frequency</label><select id='recFreq' class='select'><option value='monthly' " + (curFreq === "monthly" ? "selected" : "") + ">Monthly</option><option value='biweekly' " + (curFreq === "biweekly" ? "selected" : "") + ">Bi-weekly</option><option value='weekly' " + (curFreq === "weekly" ? "selected" : "") + ">Weekly</option></select></div><div class='field'><label>Wallet</label><select id='recWallet' class='select'>" + (wOpts || "<option value=''>No wallets</option>") + "</select></div></div>" +
+        "<div class='field " + (curFreq === "monthly" ? "" : "hidden") + "' id='recDayWrap'><label>Day of Month (1–31)</label><input id='recDayOfMonth' type='number' min='1' max='31' class='input' value='" + esc(curDay) + "' placeholder='e.g., 15' /><div id='recDayHint' class='xs muted' style='margin-top:4px;'></div></div>" +
         "<div class='field'><label>Budget Group / Sub Group</label><select id='recCat' class='select'>" + cOpts + "</select></div>" +
-        "<label class='toggle-row'><div><div class='small bold'>Auto-Log on Due Date</div><div class='xs muted'>Turn off for Manual Log (Log Now button)</div></div><input type='checkbox' id='recAuto' checked /></label>" +
-        "<div class='modal-footer'><button type='button' class='btn btn-outline' data-action='close-modal'>Cancel</button><button type='button' class='btn btn-primary' data-action='save-recurring'>Save Rule</button></div>"
+        "<label class='toggle-row'><div><div class='small bold'>Auto-Log on Due Date</div><div class='xs muted'>Turn off for Manual Log (Log Now button)</div></div><input type='checkbox' id='recAuto' " + (!existing || existing.autoLog ? "checked" : "") + " /></label>" +
+        "<div class='modal-footer'>" + (isEdit ? "<button type='button' class='btn btn-danger' data-action='delete-recurring' data-id='" + esc(existing.id) + "'>Delete</button>" : "") + "<button type='button' class='btn btn-outline' data-action='close-modal'>Cancel</button><button type='button' class='btn btn-primary' data-action='save-recurring' data-id='" + esc(existing ? existing.id : "") + "'>" + (isEdit ? "Save Changes" : "Save Rule") + "</button></div>"
       );
+
+      var freqEl = document.getElementById("recFreq");
+      var dayWrap = document.getElementById("recDayWrap");
+      var dayInput = document.getElementById("recDayOfMonth");
+      var dayHint = document.getElementById("recDayHint");
+      var dueInput = document.getElementById("recDue");
+
+      var syncRecUI = function (updateDue) {
+        var isM = freqEl.value === "monthly";
+        dayWrap.classList.toggle("hidden", !isM);
+        if (isM) {
+          var dVal = parseInt(dayInput.value, 10);
+          if (dVal >= 1 && dVal <= 31) {
+            dayHint.textContent = formatNextCycleLabel(dVal);
+            if (updateDue) dueInput.value = nextCycleDate(dVal);
+          } else {
+            dayHint.textContent = "";
+          }
+        }
+      };
+      freqEl.addEventListener("change", function () { syncRecUI(true); });
+      dayInput.addEventListener("input", function () { syncRecUI(true); });
+      syncRecUI(false);
     }
 
-    function openGoalModal() {
-      var wOpts = "<option value=''>None</option>" + state.wallets.map(function (w) { return "<option value='" + esc(w.id) + "'>" + esc(w.name) + "</option>"; }).join("");
+    function openGoalModal(existing) {
+      var isEdit = !!existing;
+      var wId = existing ? (existing.walletId || "") : "";
+      var wOpts = "<option value=''>None</option>" + state.wallets.map(function (w) { return "<option value='" + esc(w.id) + "' " + (wId === w.id ? "selected" : "") + ">" + esc(w.name) + "</option>"; }).join("");
       openModal(
-        "<div class='modal-head'><h3 class='modal-title'>New Ipon Goal</h3><button type='button' class='icon-btn' data-action='close-modal'>✕</button></div>" +
-        "<div class='field'><label>Goal Name</label><input id='gName' class='input' placeholder='e.g., Emergency Fund' /></div>" +
-        "<div class='grid-2'><div class='field'><label>Target Amount (₱)</label><input id='gTarget' type='number' class='input num' /></div><div class='field'><label>Target Date</label><input id='gDate' type='date' class='input' /></div></div>" +
-        "<div class='field'><label>Linked Wallet</label><select id='gWallet' class='select'>" + wOpts + "</select></div>" +
-        "<div class='modal-footer'><button type='button' class='btn btn-outline' data-action='close-modal'>Cancel</button><button type='button' class='btn btn-primary' data-action='save-goal'>Create Goal</button></div>"
+        "<div class='modal-head'><h3 class='modal-title'>" + (isEdit ? "Edit Goal" : "New Ipon Goal") + "</h3><button type='button' class='icon-btn' data-action='close-modal'>✕</button></div>" +
+        "<div class='field'><label>Goal Name</label><input id='gName' class='input' value='" + esc(existing ? existing.name : "") + "' placeholder='e.g., Emergency Fund' /></div>" +
+        "<div class='grid-2'><div class='field'><label>Target Amount (₱)</label><input id='gTarget' type='number' class='input num' value='" + esc(existing ? existing.target : "") + "' /></div><div class='field'><label>Saved Amount (₱)</label><input id='gSaved' type='number' class='input num' value='" + esc(existing ? (existing.saved || 0) : 0) + "' /></div></div>" +
+        "<div class='grid-2'><div class='field'><label>Target Date</label><input id='gDate' type='date' class='input' value='" + esc(existing ? (existing.targetDate || "") : "") + "' /></div><div class='field'><label>Linked Wallet</label><select id='gWallet' class='select'>" + wOpts + "</select></div></div>" +
+        "<div class='modal-footer'><button type='button' class='btn btn-outline' data-action='close-modal'>Cancel</button><button type='button' class='btn btn-primary' data-action='save-goal' data-id='" + esc(existing ? existing.id : "") + "'>" + (isEdit ? "Save Changes" : "Create Goal") + "</button></div>"
       );
     }
 
@@ -1930,7 +2045,8 @@
       else if (act === "close-menu" || (act === "close-menu-bg" && e.target.id === "menuOverlay")) document.getElementById("menuOverlay").classList.add("hidden");
       else if (act === "toggle-mode") {
         state.settings.mode = (state.settings.mode === "light") ? "dark" : "light";
-        saveState(); render();
+        saveState();
+        render();
         showToast(state.settings.mode === "light" ? "Light mode enabled" : "Dark mode enabled");
       }
       else if (act === "set-theme") { state.settings.theme = btn.getAttribute("data-theme"); saveState(); render(); showToast("Theme updated"); }
@@ -1938,7 +2054,8 @@
         walletViewMode = btn.getAttribute("data-view");
         state.settings.walletViewMode = walletViewMode;
         if (walletViewMode === "deck") walletReorderMode = false;
-        saveState(); render();
+        saveState();
+        render();
       }
       else if (act === "toggle-wallet-reorder") { walletReorderMode = !walletReorderMode; render(); }
       else if (act === "move-wallet-left") moveWalletRelative(id, -1);
@@ -2065,24 +2182,55 @@
       }
       else if (act === "filter-budget") { budgetFilter = btn.getAttribute("data-f"); render(); }
       // Recurring
-      else if (act === "open-recurring-modal") openRecurringModal();
+      else if (act === "open-recurring-modal") openRecurringModal(null);
+      else if (act === "edit-recurring") {
+        var er = state.recurring.find(function (x) { return x.id === id; });
+        if (er) openRecurringModal(er);
+      }
       else if (act === "save-recurring") {
         var rt = document.getElementById("recTitle").value.trim(), ra = Number(document.getElementById("recAmt").value) || 0;
         if (!rt || ra <= 0) { showToast("Enter title & amount"); return; }
-        state.recurring.push({ id: uid("rec"), title: rt, type: document.getElementById("recType").value, amount: ra, walletId: document.getElementById("recWallet").value, categoryId: document.getElementById("recCat").value, startDate: document.getElementById("recStart").value || todayISO(), dueDate: document.getElementById("recDue").value || todayISO(), freq: document.getElementById("recFreq").value, autoLog: document.getElementById("recAuto").checked, active: true });
-        saveState(); closeModal(); render(); showToast("Recurring rule saved!");
+        var rf = document.getElementById("recFreq").value;
+        var rDom = rf === "monthly" ? (parseInt(document.getElementById("recDayOfMonth").value, 10) || 0) : 0;
+        var payloadRec = {
+          title: rt,
+          type: document.getElementById("recType").value,
+          amount: ra,
+          walletId: document.getElementById("recWallet").value,
+          categoryId: document.getElementById("recCat").value,
+          startDate: document.getElementById("recStart").value || todayISO(),
+          dueDate: document.getElementById("recDue").value || todayISO(),
+          freq: rf,
+          dayOfMonth: rDom,
+          autoLog: document.getElementById("recAuto").checked,
+          active: true
+        };
+        if (id) {
+          var recIdx = state.recurring.findIndex(function (x) { return x.id === id; });
+          if (recIdx !== -1) state.recurring[recIdx] = Object.assign({}, state.recurring[recIdx], payloadRec);
+          showToast("Recurring rule updated!");
+        } else {
+          state.recurring.push(Object.assign({ id: uid("rec") }, payloadRec));
+          showToast("Recurring rule saved!");
+        }
+        saveState(); closeModal(); render();
       }
       else if (act === "log-recurring-now") {
+        e.stopPropagation();
         var r = state.recurring.find(function (x) { return x.id === id; });
         if (r) {
           var ltx = { id: uid("tx"), type: r.type, amount: r.amount, date: todayISO(), title: r.title, walletId: r.walletId, toWalletId: "", categoryId: r.categoryId || "", adjType: "none", adjAmount: 0, adjWalletId: "", adjNote: "", autoLogged: false, splits: [] };
           state.transactions.unshift(ltx); applyTxEffect(ltx, 1);
-          r.dueDate = advanceRecurDate(r.dueDate || todayISO(), r.freq || "monthly");
+          r.dueDate = advanceRecurDate(r.dueDate || todayISO(), r.freq || "monthly", r.dayOfMonth);
           saveState(); render(); showToast("Logged & advanced next due date!");
         }
       }
-      else if (act === "delete-recurring") { state.recurring = state.recurring.filter(function (r) { return r.id !== id; }); saveState(); render(); }
-      // Receivables
+      else if (act === "delete-recurring") {
+        e.stopPropagation();
+        state.recurring = state.recurring.filter(function (r) { return r.id !== id; });
+        saveState(); closeModal(); render(); showToast("Recurring rule deleted");
+      }
+      // Receivables (Who Owes You)
       else if (act === "open-receivable-modal") openReceivableModal(null);
       else if (act === "edit-receivable") {
         var rce = state.receivables.find(function (x) { return x.id === id; });
@@ -2091,21 +2239,35 @@
       else if (act === "save-receivable") {
         var bn = document.getElementById("rcvName").value.trim(), bp = Number(document.getElementById("rcvPrin").value) || 0;
         if (!bn || bp <= 0) { showToast("Enter borrower & principal"); return; }
+        var fwId = document.getElementById("rcvFromWallet").value || "none";
+        var cwId = document.getElementById("rcvCreditWallet").value || "none";
+        var rcvSt = document.getElementById("rcvStatus").value;
+        var rcvPaidDt = document.getElementById("rcvPaidDate").value || (rcvSt === "paid" ? todayISO() : "");
         var payload = {
           borrower: bn, principal: bp,
           interestType: document.getElementById("rcvIType").value,
           interestVal: Number(document.getElementById("rcvIVal").value) || 0,
           months: Math.max(1, parseInt(document.getElementById("rcvMonths").value, 10) || 1),
           paidAmount: Math.max(0, Number(document.getElementById("rcvPaid").value) || 0),
-          walletId: document.getElementById("rcvWallet").value,
+          fromWalletId: fwId,
+          creditWalletId: cwId,
+          walletId: cwId,
           dueDate: document.getElementById("rcvDue").value,
-          status: document.getElementById("rcvStatus").value
+          paidDate: rcvPaidDt,
+          status: rcvSt
         };
         if (id) {
           var rIdx = state.receivables.findIndex(function (x) { return x.id === id; });
           if (rIdx !== -1) state.receivables[rIdx] = Object.assign({}, state.receivables[rIdx], payload);
           showToast("Borrower updated!");
         } else {
+          if (fwId !== "none") {
+            var srcWal = getWalletById(fwId);
+            if (srcWal) {
+              var isDebt = srcWal.type === "credit" || srcWal.type === "bnpl";
+              srcWal.balance = (Number(srcWal.balance) || 0) + (isDebt ? bp : -bp);
+            }
+          }
           state.receivables.push(Object.assign({ id: uid("rcv") }, payload));
           showToast("Borrower added!");
         }
@@ -2115,27 +2277,57 @@
         var rc = state.receivables.find(function (x) { return x.id === id; });
         if (!rc) return;
         var rem = Math.max(0, calcReceivableTotal(rc) - (Number(rc.paidAmount) || 0));
-        openModal("<div class='modal-head'><h3 class='modal-title'>Record Payment — " + esc(rc.borrower) + "</h3><button type='button' class='icon-btn' data-action='close-modal'>✕</button></div><div class='field'><label>Amount Received (₱) — Remaining: " + money(rem) + "</label><input id='payRcvAmt' type='number' step='0.01' class='input num' value='" + rem + "' /></div><div class='modal-footer'><button type='button' class='btn btn-outline' data-action='close-modal'>Cancel</button><button type='button' class='btn btn-primary' data-action='confirm-pay-receivable' data-id='" + esc(id) + "'>Credit Wallet</button></div>");
+        var curCred = rc.creditWalletId || rc.walletId || "none";
+        var cwOpts = "<option value='none' " + (curCred === "none" ? "selected" : "") + ">None (Do not credit a wallet)</option>" +
+          state.wallets.map(function (w) { return "<option value='" + esc(w.id) + "' " + (curCred === w.id ? "selected" : "") + ">" + esc(w.name) + "</option>"; }).join("");
+        openModal(
+          "<div class='modal-head'><h3 class='modal-title'>Record Payment — " + esc(rc.borrower) + "</h3><button type='button' class='icon-btn' data-action='close-modal'>✕</button></div>" +
+          "<div class='grid-2'><div class='field'><label>Amount Received (₱) — Left: " + money(rem) + "</label><input id='payRcvAmt' type='number' step='0.01' class='input num' value='" + rem + "' /></div><div class='field'><label>Date Paid</label><input id='payRcvDate' type='date' class='input' value='" + todayISO() + "' /></div></div>" +
+          "<div class='field'><label>Credit to Wallet</label><select id='payRcvWallet' class='select'>" + cwOpts + "</select></div>" +
+          "<div class='modal-footer'><button type='button' class='btn btn-outline' data-action='close-modal'>Cancel</button><button type='button' class='btn btn-primary' data-action='confirm-pay-receivable' data-id='" + esc(id) + "'>Save Payment</button></div>"
+        );
       }
       else if (act === "confirm-pay-receivable") {
         var rcv = state.receivables.find(function (x) { return x.id === id; });
         var payAmt = Number(document.getElementById("payRcvAmt").value) || 0;
+        var payDate = document.getElementById("payRcvDate").value || todayISO();
+        var targetWId = document.getElementById("payRcvWallet").value || "none";
         if (rcv && payAmt > 0) {
           rcv.paidAmount = (Number(rcv.paidAmount) || 0) + payAmt;
+          rcv.paidDate = payDate;
+          rcv.creditWalletId = targetWId;
+          rcv.walletId = targetWId;
           if (rcv.paidAmount >= calcReceivableTotal(rcv) - 0.01) rcv.status = "paid";
-          var ptx = { id: uid("tx"), type: "income", amount: payAmt, date: todayISO(), title: "Repayment — " + rcv.borrower, walletId: rcv.walletId, toWalletId: "", categoryId: "", adjType: "none", adjAmount: 0, adjWalletId: "", adjNote: "", autoLogged: false, splits: [] };
-          state.transactions.unshift(ptx); applyTxEffect(ptx, 1);
-          saveState(); closeModal(); render(); showToast("Payment credited to wallet!");
+          if (targetWId !== "none") {
+            var ptx = { id: uid("tx"), type: "income", amount: payAmt, date: payDate, title: "Repayment — " + rcv.borrower, walletId: targetWId, toWalletId: "", categoryId: "", adjType: "none", adjAmount: 0, adjWalletId: "", adjNote: "", autoLogged: false, splits: [] };
+            state.transactions.unshift(ptx); applyTxEffect(ptx, 1);
+            showToast("Payment credited to wallet!");
+          } else {
+            showToast("Payment recorded (no wallet credited)");
+          }
+          saveState(); closeModal(); render();
         }
       }
       else if (act === "delete-receivable") { state.receivables = state.receivables.filter(function (x) { return x.id !== id; }); saveState(); render(); }
       // Goals
-      else if (act === "open-goal-modal") openGoalModal();
+      else if (act === "open-goal-modal") openGoalModal(null);
+      else if (act === "edit-goal") {
+        var eg = state.goals.find(function (x) { return x.id === id; });
+        if (eg) openGoalModal(eg);
+      }
       else if (act === "save-goal") {
         var gn2 = document.getElementById("gName").value.trim(), gt = Number(document.getElementById("gTarget").value) || 0;
+        var gs = Number(document.getElementById("gSaved").value) || 0;
         if (!gn2 || gt <= 0) { showToast("Enter name & target"); return; }
-        state.goals.push({ id: uid("g"), name: gn2, target: gt, saved: 0, walletId: document.getElementById("gWallet").value, targetDate: document.getElementById("gDate").value });
-        saveState(); closeModal(); render(); showToast("Goal created!");
+        if (id) {
+          var gIdx = state.goals.findIndex(function (x) { return x.id === id; });
+          if (gIdx !== -1) state.goals[gIdx] = Object.assign({}, state.goals[gIdx], { name: gn2, target: gt, saved: gs, walletId: document.getElementById("gWallet").value, targetDate: document.getElementById("gDate").value });
+          showToast("Goal updated!");
+        } else {
+          state.goals.push({ id: uid("g"), name: gn2, target: gt, saved: gs, walletId: document.getElementById("gWallet").value, targetDate: document.getElementById("gDate").value });
+          showToast("Goal created!");
+        }
+        saveState(); closeModal(); render();
       }
       else if (act === "deposit-goal") {
         var gObj = state.goals.find(function (x) { return x.id === id; });
@@ -2166,6 +2358,7 @@
       else if (act === "execute-clear-all") {
         state = buildEmptyState();
         state.clearedFlag = true;
+        walletViewMode = "grid";
         saveState(); closeModal(); render(); showToast("All local Pitaka data cleared.");
       }
     });
@@ -2198,7 +2391,9 @@
           try {
             var parsed = JSON.parse(ev.target.result);
             if (parsed && Array.isArray(parsed.wallets)) {
-              state = parsed; saveState(); render(); showToast("Backup restored!");
+              state = parsed;
+              walletViewMode = (state.settings && state.settings.walletViewMode) || "grid";
+              saveState(); render(); showToast("Backup restored!");
             } else showToast("Invalid backup file");
           } catch (err) { showToast("Could not parse JSON"); }
         };
@@ -2255,19 +2450,19 @@
       document.querySelectorAll(".wallet-card-slot").forEach(function (el) { el.classList.remove("dragging", "drag-over"); });
     });
 
-    // Guarded Service Worker Registration (safe in sandboxed preview iframes)
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-      window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js").catch(function () {});
-      });
-    }
-
-    // Boot: Pre-seed sample data ONLY on very first visit (when storage is completely empty)
+    // Boot: Auto-seed sample data ONLY on very first visit (when storage is empty)
     if (isFirstVisit) {
-      seedInitialSampleData();
+      loadSampleData();
     } else {
       processAutoLogs();
       render();
+    }
+
+    // Safe Guarded Service Worker Registration (HTTP/HTTPS only)
+    if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
     }
   })();
   </script>
